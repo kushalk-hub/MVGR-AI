@@ -1,0 +1,366 @@
+{
+  "checks": [
+    {
+      "test": "api_health_gate_on",
+      "status": "PASS",
+      "info": "{\"status\": \"ok\", \"inference_enabled\": true, \"model_available\": true, \"tasks_available\": 4, \"tasks\": [\"task1\", \"task2\", \"task5\", \"biscope_ai_only\"], \"reason\": \"Real online inference is enabled; all finalized artifacts are present.\"}"
+    },
+    {
+      "test": "api_models_all_tasks_available",
+      "status": "PASS",
+      "info": "{\"inference_enabled\": true, \"model_available\": true, \"tasks\": [{\"task\": \"task1\", \"classes\": [\"human_produced_paraphrase\", \"llm_produced_paraphrase\"], \"positive_class\": \"llm_produced_paraphrase\", \"available\": true, \"fusion\": {\"candidate\": \"deterministic+gnn_v2\""
+    },
+    {
+      "test": "api_predict_contract[task1]",
+      "status": "PASS",
+      "info": "label=human_produced_paraphrase p=0.08062394033186138 families={'deterministic': 0.001157962717115879, 'gnn_v2': 0.31902187317609787} problems=[]"
+    },
+    {
+      "test": "api_predict_contract[task2]",
+      "status": "PASS",
+      "info": "label=human_original p=0.17081059751217254 families={'deterministic': 0.0008435762138105929, 'gnn_v1': 0.43071068078279495, 'gnn_v2': 0.250844556838274} problems=[]"
+    },
+    {
+      "test": "api_predict_contract[task5]",
+      "status": "PASS",
+      "info": "label=human_original p=0.034869978644908414 families={'deterministic': 0.040400177240371704, 'gnn_v1': 0.4341510534286499} problems=[]"
+    },
+    {
+      "test": "api_predict_contract[biscope_ai_only]",
+      "status": "PASS",
+      "info": "label=ai_paraphrased p=0.50343096870929 families={'deterministic': 0.9743455052375793, 'gnn_v1': 0.2810566686093807, 'gnn_v2': 0.37697432935237885} problems=[]"
+    },
+    {
+      "test": "api_probability_matches_direct_pipeline_task2",
+      "status": "PASS",
+      "info": "api=0.17081059751217254 direct=0.17081059751217254 diff=0.0"
+    },
+    {
+      "test": "repeated_identical_request_deterministic",
+      "status": "PASS",
+      "info": "p1=0.17081059751217254 p2=0.17081059751217254"
+    },
+    {
+      "test": "api_batch_mixed_order_and_isolation",
+      "status": "PASS",
+      "info": "[{\"status\": \"ok\", \"task\": \"task1\", \"classes\": [\"human_produced_paraphrase\", \"llm_produced_paraphrase\"], \"positive_class\": \"llm_produced_paraphrase\", \"label\": \"human_produced_paraphrase\", \"predicted_class\": \"human_produced_paraphrase\", \"probabilities\": {\"human_produced_paraphrase\": 0.9193760596681386"
+    },
+    {
+      "test": "edge_empty_text_rejected_422",
+      "status": "PASS",
+      "info": "http=422 body={\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}"
+    },
+    {
+      "test": "edge_whitespace_only_rejected_422",
+      "status": "PASS",
+      "info": "http=422 body={\"detail\":\"text must not be blank\"}"
+    },
+    {
+      "test": "edge_very_short_text",
+      "status": "PASS",
+      "info": "status ok label=ai_generated p=0.6727709425613284 problems=[]"
+    },
+    {
+      "test": "edge_special_characters_only",
+      "status": "PASS",
+      "info": "honest error http=500 body={\"detail\":\"prediction failed: GNNV1Error: task2/lexical/s42: empty graph for the supplied text\"}"
+    },
+    {
+      "test": "edge_unicode_text_predicts",
+      "status": "PASS",
+      "info": "label=llm_produced_paraphrase problems=[]"
+    },
+    {
+      "test": "edge_long_text_predicts",
+      "status": "PASS",
+      "info": "chars=2196 label=human_original problems=[]"
+    },
+    {
+      "test": "edge_oversized_text_413",
+      "status": "FAIL",
+      "info": "http=422 body={\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 50000 characters\",\"input\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "test": "edge_invalid_task_422",
+      "status": "PASS",
+      "info": "http=422 body={\"detail\":\"invalid task 'task9'; expected one of task1, task2, task5, biscope_ai_only\"}"
+    },
+    {
+      "test": "edge_missing_all_fields_422",
+      "status": "PASS",
+      "info": "http=422"
+    },
+    {
+      "test": "edge_missing_task_422",
+      "status": "PASS",
+      "info": "http=422"
+    },
+    {
+      "test": "edge_missing_text_422",
+      "status": "PASS",
+      "info": "http=422"
+    },
+    {
+      "test": "edge_wrong_type_text_422",
+      "status": "PASS",
+      "info": "http=422 body={\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"text\"],\"msg\":\"Input should be a valid string\",\"input\":123}]}"
+    },
+    {
+      "test": "edge_malformed_json_422",
+      "status": "PASS",
+      "info": "http=422 body={\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",1],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting property name enclosed in "
+    },
+    {
+      "test": "edge_model_selector_not_multi_unavailable",
+      "status": "PASS",
+      "info": "{\"status\": \"unavailable\", \"task\": \"task2\", \"classes\": [\"human_original\", \"ai_generated\"], \"positive_class\": \"ai_generated\", \"label\": null, \"predicted_class\": null, \"probabilities\": null, \"probability\": null, \"family_prob"
+    },
+    {
+      "test": "gate_off_returns_unavailable_without_scores",
+      "status": "PASS",
+      "info": "health={\"status\": \"degraded\", \"inference_enabled\": false, \"model_available\": false, \"tasks_available\": 4, \"tasks\": [\"task1\", \"task2\", \"task5\", \"biscope_ai_only\"], \"reason\": \"Real inferenc predict_status=unavailable"
+    },
+    {
+      "test": "edge_get_on_predict_405",
+      "status": "PASS",
+      "info": "http=405"
+    },
+    {
+      "test": "edge_unknown_route_404",
+      "status": "PASS",
+      "info": "http=404"
+    },
+    {
+      "test": "edge_batch_empty_422",
+      "status": "PASS",
+      "info": "http=422"
+    },
+    {
+      "test": "edge_batch_over_64_items_422",
+      "status": "PASS",
+      "info": "http=422"
+    },
+    {
+      "test": "failure_model_load_exception_is_honest_500",
+      "status": "PASS",
+      "info": "http=500 body={\"detail\":\"prediction failed: RuntimeError: simulated model load failure\"}"
+    },
+    {
+      "test": "failure_inference_exception_is_honest_500",
+      "status": "PASS",
+      "info": "http=500 body={\"detail\":\"prediction failed: RuntimeError: simulated inference failure\"}"
+    },
+    {
+      "test": "failure_out_of_range_probability_rejected",
+      "status": "FAIL",
+      "info": "http=200 probabilities={'human_produced_paraphrase': -0.5, 'llm_produced_paraphrase': 1.5} (expected rejection; schema has no range validator)"
+    }
+  ],
+  "detail": {
+    "health_on": {
+      "status": "ok",
+      "inference_enabled": true,
+      "model_available": true,
+      "tasks_available": 4,
+      "tasks": [
+        "task1",
+        "task2",
+        "task5",
+        "biscope_ai_only"
+      ],
+      "reason": "Real online inference is enabled; all finalized artifacts are present."
+    },
+    "models_on": {
+      "inference_enabled": true,
+      "model_available": true,
+      "tasks": [
+        {
+          "task": "task1",
+          "classes": [
+            "human_produced_paraphrase",
+            "llm_produced_paraphrase"
+          ],
+          "positive_class": "llm_produced_paraphrase",
+          "available": true,
+          "fusion": {
+            "candidate": "deterministic+gnn_v2",
+            "rule": "weighted",
+            "families": [
+              "deterministic",
+              "gnn_v2"
+            ],
+            "weights": [
+              0.75,
+              0.25
+            ],
+            "threshold": 0.5,
+            "stack_coef": null,
+            "stack_intercept": null
+          },
+          "missing_artifacts": []
+        },
+        {
+          "task": "task2",
+          "classes": [
+            "human_original",
+            "ai_generated"
+          ],
+          "positive_class": "ai_generated",
+          "available": true,
+          "fusion": {
+            "candidate": "deterministic+gnn_v1+gnn_v2",
+            "rule": "weighted",
+            "families": [
+              "deterministic",
+              "gnn_v1",
+              "gnn_v2"
+            ],
+            "weights": [
+              0.5,
+              0.25,
+              0.25
+            ],
+            "threshold": 0.5,
+            "stack_coef": null,
+            "stack_intercept": null
+          },
+          "missing_artifacts": []
+        },
+        {
+          "task": "task5",
+          "classes": [
+            "human_original",
+            "deep_ai_paraphrase"
+          ],
+          "positive_class": "deep_ai_paraphrase",
+          "available": true,
+          "fusion": {
+            "candidate": "deterministic+gnn_v1",
+            "rule": "stack",
+            "families": [
+              "deterministic",
+              "gnn_v1"
+            ],
+            "weights": [
+              0.65,
+              0.35
+            ],
+            "threshold": 0.85,
+            "stack_coef": [
+              7.36564189298425,
+              2.62483983419649
+            ],
+            "stack_intercept": -4.75778679821465
+          },
+          "missing_artifacts": []
+        },
+        {
+          "task": "biscope_ai_only",
+          "classes": [
+            "ai_original",
+            "ai_paraphrased"
+          ],
+          "positive_class": "ai_paraphrased",
+          "available": true,
+          "fusion": {
+            "candidate": "deterministic+gnn_v1+gnn_v2",
+            "rule": "weighted",
+            "families": [
+              "deterministic",
+              "gnn_v1",
+              "gnn_v2"
+            ],
+            "weights": [
+              0.3,
+              0.55,
+              0.15
+            ],
+            "threshold": 0.5,
+            "stack_coef": null,
+            "stack_intercept": null
+          },
+          "missing_artifacts": []
+        }
+      ],
+      "reason": "Real online inference is enabled; all finalized artifacts are present."
+    },
+    "predict_all_tasks": {
+      "task1": {
+        "status": "ok",
+        "label": "human_produced_paraphrase",
+        "probability": 0.08062394033186138,
+        "family_probabilities": {
+          "deterministic": 0.001157962717115879,
+          "gnn_v2": 0.31902187317609787
+        },
+        "architecture": "deterministic+gnn_v2",
+        "timing_ms": 4266.345
+      },
+      "task2": {
+        "status": "ok",
+        "label": "human_original",
+        "probability": 0.17081059751217254,
+        "family_probabilities": {
+          "deterministic": 0.0008435762138105929,
+          "gnn_v1": 0.43071068078279495,
+          "gnn_v2": 0.250844556838274
+        },
+        "architecture": "deterministic+gnn_v1+gnn_v2",
+        "timing_ms": 2228.778
+      },
+      "task5": {
+        "status": "ok",
+        "label": "human_original",
+        "probability": 0.034869978644908414,
+        "family_probabilities": {
+          "deterministic": 0.040400177240371704,
+          "gnn_v1": 0.4341510534286499
+        },
+        "architecture": "deterministic+gnn_v1",
+        "timing_ms": 1272.523
+      },
+      "biscope_ai_only": {
+        "status": "ok",
+        "label": "ai_paraphrased",
+        "probability": 0.50343096870929,
+        "family_probabilities": {
+          "deterministic": 0.9743455052375793,
+          "gnn_v1": 0.2810566686093807,
+          "gnn_v2": 0.37697432935237885
+        },
+        "architecture": "deterministic+gnn_v1+gnn_v2",
+        "timing_ms": 1254.895
+      }
+    },
+    "batch_mixed_statuses": [
+      "ok",
+      "error",
+      "error",
+      "ok"
+    ],
+    "very_short": {
+      "http": 200,
+      "body_status": "ok",
+      "detail": "None"
+    },
+    "special_chars": {
+      "http": 500,
+      "detail": "prediction failed: GNNV1Error: task2/lexical/s42: empty graph for the supplied text"
+    },
+    "unicode": {
+      "http": 200,
+      "label": "llm_produced_paraphrase"
+    },
+    "long_text": {
+      "chars": 2196,
+      "http": 200
+    },
+    "out_of_range": {
+      "http": 200,
+      "probabilities": {
+        "human_produced_paraphrase": -0.5,
+        "llm_produced_paraphrase": 1.5
+      }
+    }
+  }
+}

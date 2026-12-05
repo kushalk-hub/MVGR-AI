@@ -1,0 +1,688 @@
+{
+  "checks": [
+    {
+      "test": "deterministic_adapter_vs_saved[task1]",
+      "status": "PASS",
+      "info": "n=6 max_abs_diff=0.0 label_agree=1.0 errors=[]"
+    },
+    {
+      "test": "deterministic_adapter_vs_saved[task2]",
+      "status": "PASS",
+      "info": "n=6 max_abs_diff=0.0 label_agree=1.0 errors=[]"
+    },
+    {
+      "test": "deterministic_adapter_vs_saved[task5]",
+      "status": "PASS",
+      "info": "n=6 max_abs_diff=0.0 label_agree=1.0 errors=[]"
+    },
+    {
+      "test": "deterministic_adapter_vs_saved[biscope_ai_only]",
+      "status": "PASS",
+      "info": "n=6 max_abs_diff=0.0 label_agree=1.0 errors=[]"
+    },
+    {
+      "test": "deterministic_feature_extraction_produces_full_vector",
+      "status": "PASS",
+      "info": "{\"task1\": 0, \"task2\": 0, \"task5\": 0, \"biscope_ai_only\": 0}"
+    },
+    {
+      "test": "gnn_v1_adapter_vs_saved[task1]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=5.960464477539063e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v1_adapter_vs_saved[task2]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=5.960464477539063e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v1_adapter_vs_saved[task5]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=5.960464477539063e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v1_adapter_vs_saved[biscope_ai_only]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=4.470348358154297e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v2_adapter_vs_saved[task1]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=2.9802322387695312e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v2_adapter_vs_saved[task2]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=4.470348358154297e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v2_adapter_vs_saved[task5]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=5.960464477539063e-08 errors=[]"
+    },
+    {
+      "test": "gnn_v2_adapter_vs_saved[biscope_ai_only]",
+      "status": "FAIL",
+      "info": "n=8 max_abs_diff=4.470348358154297e-08 errors=[]"
+    },
+    {
+      "test": "graph_construction_diagnostics(task2 sample)",
+      "status": "PASS",
+      "info": "{\"v1_task2_lexical\": {\"nodes\": 26, \"edges\": 117, \"x_shape\": [26, 6], \"edge_index_shape\": [2, 234], \"oov_tokens\": 13, \"oov_fraction\": 0.5, \"pos_vocab_size\": 0}, \"v1_task2_syntactic\": {\"nodes\": 27, \"edges\": 26, \"x_shape\": [27, 6], \"edge_index_shape\": [2, 26], \"oov_tokens\": 13, \"oov_fraction\": 0.481481"
+    },
+    {
+      "test": "gnn_v2_bert_tiny_static_embedding_cache",
+      "status": "PASS",
+      "info": "{\"cache_file\": \"bert_tiny_e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3.npy\", \"shape\": [2825, 128], \"vocab_size\": 2825, \"rows_match\": true, \"wordpiece_helpers\": [\"_wordpiece_ids\"], \"wordpiece_demo\": {\"fn\": \"_wordpiece_ids\", \"error\": \"_wordpi"
+    },
+    {
+      "test": "seed_view_averaging_matches_manual_mean_of_4_components",
+      "status": "PASS",
+      "info": "{\"task1/gnn_v2\": {\"components\": [[\"lexical\", 42], [\"lexical\", 43], [\"syntactic\", 42], [\"syntactic\", 43]], \"values\": [0.3702344596385956, 0.4562705159187317, 0.28447023034095764, 0.4386879801750183], \"manual_mean\": 0.3874157965183258, \"pipeline_family_value\": 0.3874157965183258, \"abs_diff\": 0.0}, \"ta"
+    },
+    {
+      "test": "direct_pipeline_e2e_vs_saved_fusion[task1]",
+      "status": "PASS",
+      "info": "n=3 max_abs_diff=4.6566128730773926e-09 det_family_max=0.0"
+    },
+    {
+      "test": "direct_pipeline_e2e_vs_saved_fusion[task2]",
+      "status": "PASS",
+      "info": "n=3 max_abs_diff=1.6763806343078613e-08 det_family_max=0.0"
+    },
+    {
+      "test": "direct_pipeline_e2e_vs_saved_fusion[task5]",
+      "status": "PASS",
+      "info": "n=3 max_abs_diff=6.149555309420407e-10 det_family_max=0.0"
+    },
+    {
+      "test": "direct_pipeline_e2e_vs_saved_fusion[biscope_ai_only]",
+      "status": "PASS",
+      "info": "n=3 max_abs_diff=1.0430812769079978e-08 det_family_max=0.0"
+    }
+  ],
+  "detail": {
+    "deterministic": {
+      "task1": {
+        "n": 6,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement_at_0.5": 1.0,
+        "errors": [],
+        "missing_feature_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feature_count": 370,
+        "model_name": "xgboost"
+      },
+      "task2": {
+        "n": 6,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement_at_0.5": 1.0,
+        "errors": [],
+        "missing_feature_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feature_count": 371,
+        "model_name": "xgboost"
+      },
+      "task5": {
+        "n": 6,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement_at_0.5": 1.0,
+        "errors": [],
+        "missing_feature_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feature_count": 371,
+        "model_name": "xgboost"
+      },
+      "biscope_ai_only": {
+        "n": 6,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement_at_0.5": 1.0,
+        "errors": [],
+        "missing_feature_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "feature_count": 375,
+        "model_name": "xgboost"
+      }
+    },
+    "deterministic_features": {
+      "task1": {
+        "per_family": {
+          "stylometric": {
+            "prefix": "stylometric__",
+            "total": 111,
+            "nonfinite": 0
+          },
+          "writeprints": {
+            "prefix": "writeprints__",
+            "total": 243,
+            "nonfinite": 0
+          },
+          "gltr": {
+            "prefix": "gltr__",
+            "total": 16,
+            "nonfinite": 0
+          },
+          "watermark": {
+            "prefix": "watermark__",
+            "total": 0,
+            "nonfinite": 0
+          }
+        },
+        "total_nonfinite_before_imputation": 0,
+        "feature_count": 370
+      },
+      "task2": {
+        "per_family": {
+          "stylometric": {
+            "prefix": "stylometric__",
+            "total": 112,
+            "nonfinite": 0
+          },
+          "writeprints": {
+            "prefix": "writeprints__",
+            "total": 243,
+            "nonfinite": 0
+          },
+          "gltr": {
+            "prefix": "gltr__",
+            "total": 16,
+            "nonfinite": 0
+          },
+          "watermark": {
+            "prefix": "watermark__",
+            "total": 0,
+            "nonfinite": 0
+          }
+        },
+        "total_nonfinite_before_imputation": 0,
+        "feature_count": 371
+      },
+      "task5": {
+        "per_family": {
+          "stylometric": {
+            "prefix": "stylometric__",
+            "total": 113,
+            "nonfinite": 0
+          },
+          "writeprints": {
+            "prefix": "writeprints__",
+            "total": 242,
+            "nonfinite": 0
+          },
+          "gltr": {
+            "prefix": "gltr__",
+            "total": 16,
+            "nonfinite": 0
+          },
+          "watermark": {
+            "prefix": "watermark__",
+            "total": 0,
+            "nonfinite": 0
+          }
+        },
+        "total_nonfinite_before_imputation": 0,
+        "feature_count": 371
+      },
+      "biscope_ai_only": {
+        "per_family": {
+          "stylometric": {
+            "prefix": "stylometric__",
+            "total": 115,
+            "nonfinite": 0
+          },
+          "writeprints": {
+            "prefix": "writeprints__",
+            "total": 244,
+            "nonfinite": 0
+          },
+          "gltr": {
+            "prefix": "gltr__",
+            "total": 16,
+            "nonfinite": 0
+          },
+          "watermark": {
+            "prefix": "watermark__",
+            "total": 0,
+            "nonfinite": 0
+          }
+        },
+        "total_nonfinite_before_imputation": 0,
+        "feature_count": 375
+      }
+    },
+    "gnn_v1": {
+      "task1": {
+        "n": 8,
+        "max_abs_diff": 5.960464477539063e-08,
+        "mean_abs_diff": 1.1175870895385742e-08,
+        "errors": []
+      },
+      "task2": {
+        "n": 8,
+        "max_abs_diff": 5.960464477539063e-08,
+        "mean_abs_diff": 1.1175870895385742e-08,
+        "errors": []
+      },
+      "task5": {
+        "n": 8,
+        "max_abs_diff": 5.960464477539063e-08,
+        "mean_abs_diff": 7.450580596923828e-09,
+        "errors": []
+      },
+      "biscope_ai_only": {
+        "n": 8,
+        "max_abs_diff": 4.470348358154297e-08,
+        "mean_abs_diff": 7.450580596923828e-09,
+        "errors": []
+      }
+    },
+    "gnn_v2": {
+      "task1": {
+        "n": 8,
+        "max_abs_diff": 2.9802322387695312e-08,
+        "mean_abs_diff": 3.725290298461914e-09,
+        "errors": []
+      },
+      "task2": {
+        "n": 8,
+        "max_abs_diff": 4.470348358154297e-08,
+        "mean_abs_diff": 1.4901161193847656e-08,
+        "errors": []
+      },
+      "task5": {
+        "n": 8,
+        "max_abs_diff": 5.960464477539063e-08,
+        "mean_abs_diff": 7.450580596923828e-09,
+        "errors": []
+      },
+      "biscope_ai_only": {
+        "n": 8,
+        "max_abs_diff": 4.470348358154297e-08,
+        "mean_abs_diff": 1.6763806343078613e-08,
+        "errors": []
+      }
+    },
+    "graph_diagnostics": {
+      "v1_task2_lexical": {
+        "nodes": 26,
+        "edges": 117,
+        "x_shape": [
+          26,
+          6
+        ],
+        "edge_index_shape": [
+          2,
+          234
+        ],
+        "oov_tokens": 13,
+        "oov_fraction": 0.5,
+        "pos_vocab_size": 0
+      },
+      "v1_task2_syntactic": {
+        "nodes": 27,
+        "edges": 26,
+        "x_shape": [
+          27,
+          6
+        ],
+        "edge_index_shape": [
+          2,
+          26
+        ],
+        "oov_tokens": 13,
+        "oov_fraction": 0.48148148148148145,
+        "pos_vocab_size": 16
+      },
+      "v2_task2_lexical": {
+        "nodes": 26,
+        "edges": 117,
+        "x_shape": [
+          26,
+          6
+        ],
+        "edge_index_shape": [
+          2,
+          234
+        ],
+        "edge_index_bi_shape": [
+          2,
+          260
+        ],
+        "oov_tokens": 13,
+        "oov_fraction": 0.5,
+        "model_kwargs": {
+          "architecture": "gcn",
+          "pooling": "attn",
+          "hidden_dim": 32,
+          "layers": 2,
+          "dropout": 0.2,
+          "residual": true,
+          "layer_norm": true,
+          "embedding_source": "bert_tiny",
+          "context_enabled": false,
+          "pos_enabled": false,
+          "rel_enabled": false,
+          "position_enabled": false,
+          "sage_aggregator": "mean"
+        },
+        "module_type_counts": {
+          "V2GraphClassifier": 1,
+          "NodeEncoder": 1,
+          "Embedding": 1,
+          "Linear": 6,
+          "ConvStack": 1,
+          "ModuleList": 2,
+          "GCNConv": 2,
+          "SumAggregation": 2,
+          "LayerNorm": 2,
+          "Dropout": 2,
+          "Pooling": 1,
+          "AttentionPooling": 1,
+          "BinaryMLPHead": 1,
+          "Sequential": 1,
+          "ReLU": 1
+        }
+      },
+      "v2_task2_syntactic": {
+        "nodes": 27,
+        "edges": 26,
+        "x_shape": [
+          27,
+          6
+        ],
+        "edge_index_shape": [
+          2,
+          26
+        ],
+        "edge_index_bi_shape": [
+          2,
+          79
+        ],
+        "oov_tokens": 13,
+        "oov_fraction": 0.48148148148148145,
+        "model_kwargs": {
+          "architecture": "gcn",
+          "pooling": "attn",
+          "hidden_dim": 32,
+          "layers": 2,
+          "dropout": 0.2,
+          "residual": true,
+          "layer_norm": true,
+          "embedding_source": "bert_tiny",
+          "context_enabled": false,
+          "pos_enabled": false,
+          "rel_enabled": false,
+          "position_enabled": false,
+          "sage_aggregator": "mean"
+        },
+        "module_type_counts": {
+          "V2GraphClassifier": 1,
+          "NodeEncoder": 1,
+          "Embedding": 1,
+          "Linear": 6,
+          "ConvStack": 1,
+          "ModuleList": 2,
+          "GCNConv": 2,
+          "SumAggregation": 2,
+          "LayerNorm": 2,
+          "Dropout": 2,
+          "Pooling": 1,
+          "AttentionPooling": 1,
+          "BinaryMLPHead": 1,
+          "Sequential": 1,
+          "ReLU": 1
+        }
+      }
+    },
+    "bert_tiny": {
+      "cache_file": "bert_tiny_e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3.npy",
+      "shape": [
+        2825,
+        128
+      ],
+      "vocab_size": 2825,
+      "rows_match": true,
+      "wordpiece_helpers": [
+        "_wordpiece_ids"
+      ],
+      "wordpiece_demo": {
+        "fn": "_wordpiece_ids",
+        "error": "_wordpiece_ids() missing 2 required positional arguments: 'vocab' and 'unk_id'"
+      }
+    },
+    "averaging": {
+      "task1/gnn_v2": {
+        "components": [
+          [
+            "lexical",
+            42
+          ],
+          [
+            "lexical",
+            43
+          ],
+          [
+            "syntactic",
+            42
+          ],
+          [
+            "syntactic",
+            43
+          ]
+        ],
+        "values": [
+          0.3702344596385956,
+          0.4562705159187317,
+          0.28447023034095764,
+          0.4386879801750183
+        ],
+        "manual_mean": 0.3874157965183258,
+        "pipeline_family_value": 0.3874157965183258,
+        "abs_diff": 0.0
+      },
+      "task2/gnn_v1": {
+        "components": [
+          [
+            "lexical",
+            42
+          ],
+          [
+            "lexical",
+            43
+          ],
+          [
+            "syntactic",
+            42
+          ],
+          [
+            "syntactic",
+            43
+          ]
+        ],
+        "values": [
+          0.4926907420158386,
+          0.27260884642601013,
+          0.5184216499328613,
+          0.4391214847564697
+        ],
+        "manual_mean": 0.43071068078279495,
+        "pipeline_family_value": 0.43071068078279495,
+        "abs_diff": 0.0
+      },
+      "task2/gnn_v2": {
+        "components": [
+          [
+            "lexical",
+            42
+          ],
+          [
+            "lexical",
+            43
+          ],
+          [
+            "syntactic",
+            42
+          ],
+          [
+            "syntactic",
+            43
+          ]
+        ],
+        "values": [
+          0.27872422337532043,
+          0.2333335429430008,
+          0.3291778564453125,
+          0.16214260458946228
+        ],
+        "manual_mean": 0.250844556838274,
+        "pipeline_family_value": 0.250844556838274,
+        "abs_diff": 0.0
+      },
+      "task5/gnn_v1": {
+        "components": [
+          [
+            "lexical",
+            42
+          ],
+          [
+            "lexical",
+            43
+          ],
+          [
+            "syntactic",
+            42
+          ],
+          [
+            "syntactic",
+            43
+          ]
+        ],
+        "values": [
+          0.6894406080245972,
+          0.6014398336410522,
+          0.6552101969718933,
+          0.6356107592582703
+        ],
+        "manual_mean": 0.6454253494739532,
+        "pipeline_family_value": 0.6454253494739532,
+        "abs_diff": 0.0
+      },
+      "biscope_ai_only/gnn_v1": {
+        "components": [
+          [
+            "lexical",
+            42
+          ],
+          [
+            "lexical",
+            43
+          ],
+          [
+            "syntactic",
+            42
+          ],
+          [
+            "syntactic",
+            43
+          ]
+        ],
+        "values": [
+          0.08633410185575485,
+          0.09337744861841202,
+          0.16097083687782288,
+          0.1931760162115097
+        ],
+        "manual_mean": 0.13346460089087486,
+        "pipeline_family_value": 0.13346460089087486,
+        "abs_diff": 0.0
+      },
+      "biscope_ai_only/gnn_v2": {
+        "components": [
+          [
+            "lexical",
+            42
+          ],
+          [
+            "lexical",
+            43
+          ],
+          [
+            "syntactic",
+            42
+          ],
+          [
+            "syntactic",
+            43
+          ]
+        ],
+        "values": [
+          0.10934604704380035,
+          0.14683642983436584,
+          0.1270800679922104,
+          0.26268133521080017
+        ],
+        "manual_mean": 0.1614859700202942,
+        "pipeline_family_value": 0.1614859700202942,
+        "abs_diff": 0.0
+      }
+    },
+    "direct_e2e": {
+      "task1": {
+        "n": 3,
+        "max_abs_diff": 4.6566128730773926e-09,
+        "mean_abs_diff": 2.1730860074361167e-09,
+        "label_matches": "3/3",
+        "det_family_max_abs_diff": 0.0
+      },
+      "task2": {
+        "n": 3,
+        "max_abs_diff": 1.6763806343078613e-08,
+        "mean_abs_diff": 6.829698880513509e-09,
+        "label_matches": "3/3",
+        "det_family_max_abs_diff": 0.0
+      },
+      "task5": {
+        "n": 3,
+        "max_abs_diff": 6.149555309420407e-10,
+        "mean_abs_diff": 2.0498517698068022e-10,
+        "label_matches": "3/3",
+        "det_family_max_abs_diff": 0.0
+      },
+      "biscope_ai_only": {
+        "n": 3,
+        "max_abs_diff": 1.0430812769079978e-08,
+        "mean_abs_diff": 4.904965535586688e-09,
+        "label_matches": "3/3",
+        "det_family_max_abs_diff": 0.0
+      }
+    }
+  }
+}

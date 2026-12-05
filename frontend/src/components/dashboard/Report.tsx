@@ -38,7 +38,7 @@ export default function Report({ row }: { row: Row }) {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Card title="Classification" ok={row.available} status={row.available ? 'Available' : 'Unavailable'} icon={<Bot size={26} className="text-deep" />} pill={row.available ? row.label : 'No result'} tone="bg-lilac/70 text-deep" />
           <Card title="Graph Analysis" ok={row.graph} status={row.graph ? 'Available' : 'Unavailable'} icon={<Network size={26} className="text-deep" />} pill={row.graph ? '3 Views' : 'No graph'} tone="bg-[#dbeafe] text-[#1e3a8a]" />
-          <Card title="Fingerprint" ok={true} status="Available" icon={<Fingerprint size={26} className="text-deep" />} pill="2 Conditions" tone="bg-[#dbeafe] text-[#1e3a8a]" />
+          <Card title="Fingerprint" ok={null} status="Not evaluated" icon={<Fingerprint size={26} className="text-slate-500" />} pill="No evidence" tone="bg-lilac/50 text-slate-600" />
           <Card title="Watermark" ok={null} status="Not Detected" icon={<Shield size={24} className="text-slate-500" />} pill="No evidence" tone="bg-lilac/50 text-slate-600" />
         </div>
         <div className={`${panel} mt-4 p-5`}><h3 className="text-[26px] font-bold">Input Text (Preview)</h3><div className="mt-2 flex gap-4"><FileText size={30} className="mt-1 shrink-0 text-violet" /><p className="text-[18px] leading-snug">{row.text.length > 190 ? row.text.slice(0, 190).trimEnd() + '…' : row.text}</p></div></div>

@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "test": "frontend_single_analysis_uses_backend_predictText",
+      "status": "PASS",
+      "info": "AnalyzeText.run() calls predictText(text, focus, model) from lib/api"
+    },
+    {
+      "test": "frontend_single_analysis_no_demo_fallback_on_error",
+      "status": "PASS",
+      "info": "error path sets err + clears result; analyzeText not imported in AnalyzeText"
+    },
+    {
+      "test": "frontend_analyzeText_not_used_for_single_prediction",
+      "status": "PASS",
+      "info": "only compareTexts/SAMPLES imported"
+    },
+    {
+      "test": "frontend_demo_heuristics_labelled_demo",
+      "status": "PASS",
+      "info": "heuristics.ts header"
+    },
+    {
+      "test": "frontend_vite_api_proxy_present",
+      "status": "PASS",
+      "info": "import { defineConfig } from 'vite' import react from '@vitejs/plugin-react' import tailwindcss from '@tailwindcss/vite'  export default defineConfig({   plugins: [react(), tailwindcss()],   server: {"
+    },
+    {
+      "test": "frontend_api_base_path",
+      "status": "PASS",
+      "info": "lib/api.ts BASE"
+    },
+    {
+      "test": "frontend_analyzeText_usages_enumerated",
+      "status": "PASS",
+      "info": "usages=['components\\\\HowItWorksDemo.tsx', 'components\\\\dashboard\\\\Report.tsx'] (HowItWorksDemo landing demo + Report graph tab)"
+    },
+    {
+      "test": "frontend_report_classification_uses_backend_when_available",
+      "status": "PASS",
+      "info": "Report classification tab renders row.res.model when present"
+    },
+    {
+      "test": "frontend_report_graph_tab_discloses_demo",
+      "status": "PASS",
+      "info": "Graph Analysis tab is labelled demo"
+    },
+    {
+      "test": "frontend_report_fingerprint_card_hardcoded_available",
+      "status": "PASS",
+      "info": "FINDING: Overview Fingerprint card hardcodes ok=true/'Available' regardless of backend evidence (tab itself discloses placeholder)"
+    },
+    {
+      "test": "frontend_bundle_contains[Family probabilities]",
+      "status": "PASS",
+      "info": "dist js chars=427627"
+    },
+    {
+      "test": "frontend_bundle_contains[Fused probability]",
+      "status": "PASS",
+      "info": "dist js chars=427627"
+    },
+    {
+      "test": "frontend_bundle_contains[Real backend response]",
+      "status": "PASS",
+      "info": "dist js chars=427627"
+    },
+    {
+      "test": "frontend_bundle_contains[Model unavailable]",
+      "status": "PASS",
+      "info": "dist js chars=427627"
+    },
+    {
+      "test": "api_very_long_text_20k_chars",
+      "status": "PASS",
+      "info": "chars=20130 http=200 label=human_original timing_ms=22642.338"
+    }
+  ],
+  "detail": {
+    "analyzeText_usages_tsx": [
+      "components\\HowItWorksDemo.tsx",
+      "components\\dashboard\\Report.tsx"
+    ],
+    "report_findings": {
+      "fingerprint_card_hardcoded": true,
+      "watermark_card": true,
+      "graph_tab_demo_label": true
+    },
+    "bundle": {
+      "js_files": [
+        "index-jh5oz1IA.js"
+      ],
+      "chars": 427627
+    },
+    "very_long_text": {
+      "chars": 20130,
+      "http": 200,
+      "label": "human_original",
+      "probability": 0.23153333002119325,
+      "timing_ms": 22642.338
+    }
+  }
+}

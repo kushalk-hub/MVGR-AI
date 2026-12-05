@@ -66,6 +66,23 @@ export class ApiError extends Error {
   }
 }
 
+function formatDetail(detail: unknown): string {
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    const messages = detail.map((entry) => {
+      if (entry && typeof entry === 'object') {
+        const loc = (entry as { loc?: unknown[] }).loc
+        const msg = (entry as { msg?: unknown }).msg
+        const path = Array.isArray(loc) ? loc.filter((part) => part !== 'body').join('.') : ''
+        if (typeof msg === 'string') return path ? `${path}: ${msg}` : msg
+      }
+      return String(entry)
+    })
+    return messages.join('; ')
+  }
+  return ''
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
@@ -86,10 +103,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
   }
   if (!response.ok) {
-    const detail =
+    const formatted =
       body && typeof body === 'object' && 'detail' in body
-        ? String((body as { detail: unknown }).detail)
-        : `Request failed with status ${response.status}.`
+        ? formatDetail((body as { detail: unknown }).detail)
+        : ''
+    const detail = formatted || `Request failed with status ${response.status}.`
     throw new ApiError(detail, response.status)
   }
   return body as T

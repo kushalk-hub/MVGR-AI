@@ -7,22 +7,33 @@ unset; it never substitutes a demo heuristic or a fabricated score.
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from pydantic import BaseModel, Field
 
 TASK_CHOICES = ("task1", "task2", "task5", "biscope_ai_only")
 MAX_TEXT_CHARS = 50_000
 MAX_BATCH_ITEMS = 64
 
+# Probabilities emitted by the API must be valid probabilities. The real
+# pipeline is bounded by construction; this constraint turns a defective
+# pipeline (e.g. p > 1) into an honest 500 instead of a 200 response with
+# out-of-range class probabilities.
+Probability = Annotated[float, Field(ge=0.0, le=1.0)]
+
 
 class PredictRequest(BaseModel):
-    text: str = Field(..., min_length=1, max_length=MAX_TEXT_CHARS)
+    # No schema-level max_length: the route enforces MVGR_API_MAX_TEXT_CHARS
+    # and returns a clean 413 (single) / per-item error (batch) for oversized
+    # text. A schema cap here would pre-empt that with a generic 422.
+    text: str = Field(..., min_length=1)
     task: str = Field(..., description=f"one of {', '.join(TASK_CHOICES)}")
     model: str = Field(default="multi", description="fusion model selector")
 
 
 class BatchPredictItem(BaseModel):
     id: str | None = Field(default=None, max_length=128)
-    text: str = Field(..., min_length=1, max_length=MAX_TEXT_CHARS)
+    text: str = Field(..., min_length=1)
     task: str = Field(..., description=f"one of {', '.join(TASK_CHOICES)}")
 
 
@@ -57,9 +68,9 @@ class PredictResponse(BaseModel):
     positive_class: str
     label: str | None = None
     predicted_class: str | None = None
-    probabilities: dict[str, float] | None = None
-    probability: float | None = None
-    family_probabilities: dict[str, float] | None = None
+    probabilities: dict[str, Probability] | None = None
+    probability: Probability | None = None
+    family_probabilities: dict[str, Probability] | None = None
     architecture: str | None = None
     fusion: FusionInfo | None = None
     reason: str

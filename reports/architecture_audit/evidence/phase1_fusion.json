@@ -1,0 +1,1644 @@
+{
+  "checks": [
+    {
+      "test": "manifest_file_count",
+      "status": "PASS",
+      "info": "389 entries"
+    },
+    {
+      "test": "manifest_all_files_present",
+      "status": "PASS",
+      "info": "missing=[]"
+    },
+    {
+      "test": "manifest_all_hashes_match",
+      "status": "PASS",
+      "info": "mismatched=[]"
+    },
+    {
+      "test": "manifest_combined_sha256_recomputed_from_recorded_entries",
+      "status": "FAIL",
+      "info": "4500ca3876f533b9"
+    },
+    {
+      "test": "dataset_sha256_matches_recorded",
+      "status": "PASS",
+      "info": "736a7ea9da183519"
+    },
+    {
+      "test": "dataset_sha256_matches_manifest_file",
+      "status": "PASS",
+      "info": ""
+    },
+    {
+      "test": "gnn_v1_all_16_checkpoints_load_and_metadata_match",
+      "status": "PASS",
+      "info": "arch={'task1/lexical/s42': 'sage', 'task1/lexical/s43': 'sage', 'task1/syntactic/s42': 'sage', 'task1/syntactic/s43': 'sage', 'task2/lexical/s42': 'sage', 'task2/lexical/s43': 'sage', 'task2/syntactic/s42': 'gcn', 'task2/syntactic/s43': 'gcn', 'task5/lexical/s42': 'gcn', 'task5/lexical/s43': 'gcn', 'task5/syntactic/s42': 'gat', 'task5/syntactic/s43': 'gat', 'biscope_ai_only/lexical/s42': 'gcn', 'biscope_ai_only/lexical/s43': 'gcn', 'biscope_ai_only/syntactic/s42': 'sage', 'biscope_ai_only/syntac"
+    },
+    {
+      "test": "gnn_v2_all_16_checkpoints_load_and_metadata_match",
+      "status": "PASS",
+      "info": "arch={'task1/lexical/s42': 'gcn', 'task1/lexical/s43': 'gcn', 'task1/syntactic/s42': 'gcn', 'task1/syntactic/s43': 'gcn', 'task2/lexical/s42': 'gcn', 'task2/lexical/s43': 'gcn', 'task2/syntactic/s42': 'gcn', 'task2/syntactic/s43': 'gcn', 'task5/lexical/s42': 'gcn', 'task5/lexical/s43': 'gcn', 'task5/syntactic/s42': 'gcn', 'task5/syntactic/s43': 'gcn', 'biscope_ai_only/lexical/s42': 'gcn', 'biscope_ai_only/lexical/s43': 'gcn', 'biscope_ai_only/syntactic/s42': 'gcn', 'biscope_ai_only/syntactic/s43"
+    },
+    {
+      "test": "gnn_v1_vocab_bundle_embedding_consistency",
+      "status": "PASS",
+      "info": "{\"task1/lexical\": {\"vocab_size\": 2825, \"vocab_sha256_recomputed\": \"e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3\", \"bundle_vocab_sha256\": \"e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506a"
+    },
+    {
+      "test": "gnn_v1_pos_vocabularies_present",
+      "status": "PASS",
+      "info": "{\"task1\": {\"size\": 16, \"max_index\": 16, \"keys_sample\": [\"ADJ\", \"ADP\", \"ADV\", \"AUX\", \"CCONJ\"]}, \"task2\": {\"size\": 16, \"max_index\": 16, \"keys_sample\": [\"ADJ\", \"ADP\", \"ADV\", \"AUX\", \"CCONJ\"]}, \"task5\": {\"size\": 16, \"max_inde"
+    },
+    {
+      "test": "gnn_v2_bundle_vocab_embedding_consistency",
+      "status": "PASS",
+      "info": "{\"task1/lexical\": {\"vocab_sha_match\": true, \"vocabulary_size\": 2825, \"token_count_plus1\": 2825, \"pos_vocab_size\": 1, \"num_relations\": 3, \"relation_vocab_entries\": 2, \"numeric_features\": [\"is_stopword\", \"is_punctuation\", "
+    },
+    {
+      "test": "deterministic_deployment_bundles_hash_and_manifest",
+      "status": "PASS",
+      "info": "{\"task1\": {\"manifest_task\": \"task1\", \"feature_count_manifest\": 370, \"class_names\": [\"human_produced_paraphrase\", \"llm_produced_paraphrase\"], \"positive_class_index\": 1, \"bundle_sha_matches_manifest\": true, \"preprocessing_"
+    },
+    {
+      "test": "deterministic_preprocessor_arrays_present",
+      "status": "FAIL",
+      "info": "{\"type\": \"DetectorBundle\", \"feature_names\": 371}"
+    },
+    {
+      "test": "task_class_mappings_consistent_registry_v2config_detmanifest",
+      "status": "PASS",
+      "info": "{\"task1\": {\"registry\": [\"human_produced_paraphrase\", \"llm_produced_paraphrase\"], \"gnn_v2_config\": [\"human_produced_paraphrase\", \"llm_produced_paraphrase\"], \"deterministic_manifest\": [\"human_produced_paraphrase\", \"llm_pro"
+    },
+    {
+      "test": "fusion_registry_matches_finalized_metrics",
+      "status": "PASS",
+      "info": "{\"task1\": {\"selected_candidate\": \"deterministic+gnn_v2\", \"selected_rule\": \"weighted\", \"oof_threshold\": 0.5, \"row_threshold\": 0.5, \"row_weights\": [0.75, 0.25], \"row_stack_coef\": [[6.339706665834263, 0.8336361482979424]], \"row_stack_intercept\": -3.7838093232227523, \"registry_candidate\": \"deterministic"
+    },
+    {
+      "test": "fusion_impl_matches_independent_manual_on_grid",
+      "status": "FAIL",
+      "info": "max_abs_diff=1.110e-16"
+    },
+    {
+      "test": "fusion_recompute_from_saved_family_probs[task1]",
+      "status": "PASS",
+      "info": "n=395 max_abs_diff=0.000e+00 label_agree=1.0"
+    },
+    {
+      "test": "fusion_recompute_from_saved_family_probs[task2]",
+      "status": "PASS",
+      "info": "n=328 max_abs_diff=0.000e+00 label_agree=1.0"
+    },
+    {
+      "test": "fusion_recompute_from_saved_family_probs[task5]",
+      "status": "PASS",
+      "info": "n=703 max_abs_diff=0.000e+00 label_agree=1.0"
+    },
+    {
+      "test": "fusion_recompute_from_saved_family_probs[biscope_ai_only]",
+      "status": "PASS",
+      "info": "n=518 max_abs_diff=1.110e-16 label_agree=1.0"
+    },
+    {
+      "test": "fusion_threshold_equality_labels_positive",
+      "status": "PASS",
+      "info": "{\"task\": \"task1\", \"candidate\": \"deterministic+gnn_v2\", \"rule\": \"weighted\", \"families\": [\"deterministic\", \"gnn_v2\"], \"weights\": [0.75, 0.25], \"stack_coef\": [], \"stack_intercept\": null, \"threshold\": 0.5"
+    },
+    {
+      "test": "production_artifact_paths_exist",
+      "status": "PASS",
+      "info": "{\"V1_CHECKPOINTS\": true, \"V1_VOCABULARIES\": true, \"V1_BUNDLES\": true, \"V1_EMBEDDINGS\": true, \"V2_CHECKPOINTS\": true, \"V2_BUNDLES\": true, \"V2_STATIC\": true, \"GRAPH_BUILD_REPORT\": true, \"GRAPH_CONFIG\": true, \"V1_CONFIG\": true, \"V2_CONFIG\": true, \"FUSION_SPLITS\": true, \"FEATURE_MATRIX\": true, \"GLTR_DIR\": true, \"DATASET\": true}"
+    }
+  ],
+  "detail": {
+    "manifest": {
+      "file_count": 389,
+      "missing": [],
+      "mismatched": [],
+      "combined_matches": false,
+      "dataset_sha256": "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9"
+    },
+    "checkpoints": {
+      "gnn_v1/task1/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task1/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task1/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748",
+        "state_dict_tensors": 18,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task1/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748",
+        "state_dict_tensors": 18,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task2/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task2/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task2/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0",
+        "state_dict_tensors": 16,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task2/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0",
+        "state_dict_tensors": 16,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task5/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e",
+        "state_dict_tensors": 15,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task5/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e",
+        "state_dict_tensors": 15,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task5/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gat",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0",
+        "state_dict_tensors": 24,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/task5/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gat",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0",
+        "state_dict_tensors": 24,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/biscope_ai_only/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "state_dict_tensors": 15,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/biscope_ai_only/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "state_dict_tensors": 15,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/biscope_ai_only/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c",
+        "state_dict_tensors": 18,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v1/biscope_ai_only/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "sage",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c",
+        "state_dict_tensors": 18,
+        "model_config_keys": [
+          "architectures",
+          "dropout",
+          "embedding_dim",
+          "embedding_source",
+          "gat_heads",
+          "hidden_dim",
+          "layers",
+          "loss_type",
+          "numeric_features",
+          "pooling",
+          "use_edge_attr",
+          "use_edge_rel",
+          "vocabulary"
+        ]
+      },
+      "gnn_v2/task1/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task1/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task1/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task1/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task2/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task2/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task2/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task2/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task5/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task5/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task5/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/task5/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/biscope_ai_only/lexical/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/biscope_ai_only/lexical/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/biscope_ai_only/syntactic/s42": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      },
+      "gnn_v2/biscope_ai_only/syntactic/s43": {
+        "load_ok": true,
+        "meta_matches_filename": true,
+        "architecture": "gcn",
+        "dataset_sha256_ok": true,
+        "vocabulary_sha256": "9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c",
+        "state_dict_tensors": 17,
+        "model_config_keys": [
+          "architecture",
+          "context_enabled",
+          "dropout",
+          "embedding_source",
+          "hidden_dim",
+          "layer_norm",
+          "layers",
+          "pooling",
+          "pos_enabled",
+          "position_enabled",
+          "rel_enabled",
+          "residual",
+          "sage_aggregator"
+        ]
+      }
+    },
+    "gnn_v1_vocab": {
+      "task1/lexical": {
+        "vocab_size": 2825,
+        "vocab_sha256_recomputed": "e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3",
+        "bundle_vocab_sha256": "e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3",
+        "sha_match": true,
+        "bundle_vocabulary_size": 2825,
+        "pos_vocab_size": 1,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_e022985dc9aaf618979d958e85c1f106f2adbf96572488b8fefe7c15ef506ad3.npy",
+        "embedding_shape": [
+          2825,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "task1/syntactic": {
+        "vocab_size": 3079,
+        "vocab_sha256_recomputed": "6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748",
+        "bundle_vocab_sha256": "6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748",
+        "sha_match": true,
+        "bundle_vocabulary_size": 3079,
+        "pos_vocab_size": 17,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_6e046c5f769f71314d7d8b29941297dc2d9f85ca1a02e4a1030477c4ea7bc748.npy",
+        "embedding_shape": [
+          3079,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "task2/lexical": {
+        "vocab_size": 2673,
+        "vocab_sha256_recomputed": "c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3",
+        "bundle_vocab_sha256": "c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3",
+        "sha_match": true,
+        "bundle_vocabulary_size": 2673,
+        "pos_vocab_size": 1,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_c6eeb93305bfcebc7b48b742ec45be15e7abbc2de48fd3ed37fdeb054ed8c5d3.npy",
+        "embedding_shape": [
+          2673,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "task2/syntactic": {
+        "vocab_size": 2981,
+        "vocab_sha256_recomputed": "158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0",
+        "bundle_vocab_sha256": "158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0",
+        "sha_match": true,
+        "bundle_vocabulary_size": 2981,
+        "pos_vocab_size": 17,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_158b17acb70451087778a26271fd4d604b6624c02a83b3affbcbdad2f1d982c0.npy",
+        "embedding_shape": [
+          2981,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "task5/lexical": {
+        "vocab_size": 5178,
+        "vocab_sha256_recomputed": "69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e",
+        "bundle_vocab_sha256": "69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e",
+        "sha_match": true,
+        "bundle_vocabulary_size": 5178,
+        "pos_vocab_size": 1,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_69c431f2279b192acdb9a3a0e3cf9f98d5c80e7bc4a9cf6ad649eae964764c7e.npy",
+        "embedding_shape": [
+          5178,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "task5/syntactic": {
+        "vocab_size": 5493,
+        "vocab_sha256_recomputed": "bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0",
+        "bundle_vocab_sha256": "bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0",
+        "sha_match": true,
+        "bundle_vocabulary_size": 5493,
+        "pos_vocab_size": 17,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_bb7bbded6492ac90b521f058a2238e34923cc3d6ce199fbf49c2ebd1350346a0.npy",
+        "embedding_shape": [
+          5493,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "biscope_ai_only/lexical": {
+        "vocab_size": 16712,
+        "vocab_sha256_recomputed": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "bundle_vocab_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "sha_match": true,
+        "bundle_vocabulary_size": 16712,
+        "pos_vocab_size": 1,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4.npy",
+        "embedding_shape": [
+          16712,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      },
+      "biscope_ai_only/syntactic": {
+        "vocab_size": 17610,
+        "vocab_sha256_recomputed": "9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c",
+        "bundle_vocab_sha256": "9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c",
+        "sha_match": true,
+        "bundle_vocabulary_size": 17610,
+        "pos_vocab_size": 17,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_file": "bert_tiny_9475e6fba964e284fa8550d9ac38342635bce31637a3369062f0a7d3a6bb9c1c.npy",
+        "embedding_shape": [
+          17610,
+          128
+        ],
+        "embedding_rows_match_vocab": true
+      }
+    },
+    "pos_vocabs": {
+      "task1": {
+        "size": 16,
+        "max_index": 16,
+        "keys_sample": [
+          "ADJ",
+          "ADP",
+          "ADV",
+          "AUX",
+          "CCONJ"
+        ]
+      },
+      "task2": {
+        "size": 16,
+        "max_index": 16,
+        "keys_sample": [
+          "ADJ",
+          "ADP",
+          "ADV",
+          "AUX",
+          "CCONJ"
+        ]
+      },
+      "task5": {
+        "size": 16,
+        "max_index": 16,
+        "keys_sample": [
+          "ADJ",
+          "ADP",
+          "ADV",
+          "AUX",
+          "CCONJ"
+        ]
+      },
+      "biscope_ai_only": {
+        "size": 16,
+        "max_index": 16,
+        "keys_sample": [
+          "ADJ",
+          "ADP",
+          "ADV",
+          "AUX",
+          "CCONJ"
+        ]
+      }
+    },
+    "gnn_v2_bundles": {
+      "task1/lexical": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 2825,
+        "token_count_plus1": 2825,
+        "pos_vocab_size": 1,
+        "num_relations": 3,
+        "relation_vocab_entries": 2,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          2825,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "task1/syntactic": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 3079,
+        "token_count_plus1": 3079,
+        "pos_vocab_size": 60,
+        "num_relations": 160,
+        "relation_vocab_entries": 159,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          3079,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "task2/lexical": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 2673,
+        "token_count_plus1": 2673,
+        "pos_vocab_size": 1,
+        "num_relations": 3,
+        "relation_vocab_entries": 2,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          2673,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "task2/syntactic": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 2981,
+        "token_count_plus1": 2981,
+        "pos_vocab_size": 60,
+        "num_relations": 162,
+        "relation_vocab_entries": 161,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          2981,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "task5/lexical": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 5178,
+        "token_count_plus1": 5178,
+        "pos_vocab_size": 1,
+        "num_relations": 3,
+        "relation_vocab_entries": 2,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          5178,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "task5/syntactic": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 5493,
+        "token_count_plus1": 5493,
+        "pos_vocab_size": 60,
+        "num_relations": 162,
+        "relation_vocab_entries": 161,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          5493,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "biscope_ai_only/lexical": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 16712,
+        "token_count_plus1": 16712,
+        "pos_vocab_size": 1,
+        "num_relations": 3,
+        "relation_vocab_entries": 2,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          16712,
+          128
+        ],
+        "embedding_rows_ok": true
+      },
+      "biscope_ai_only/syntactic": {
+        "vocab_sha_match": true,
+        "vocabulary_size": 17610,
+        "token_count_plus1": 17610,
+        "pos_vocab_size": 61,
+        "num_relations": 174,
+        "relation_vocab_entries": 173,
+        "numeric_features": [
+          "is_stopword",
+          "is_punctuation",
+          "position_norm",
+          "degree_norm",
+          "edge_weight_mean",
+          "edge_distance_mean"
+        ],
+        "embedding_shape": [
+          17610,
+          128
+        ],
+        "embedding_rows_ok": true
+      }
+    },
+    "deterministic_bundles": {
+      "task1": {
+        "manifest_task": "task1",
+        "feature_count_manifest": 370,
+        "class_names": [
+          "human_produced_paraphrase",
+          "llm_produced_paraphrase"
+        ],
+        "positive_class_index": 1,
+        "bundle_sha_matches_manifest": true,
+        "preprocessing_keys": [
+          "constant_columns",
+          "dropped_columns",
+          "feature_names",
+          "fitted",
+          "mean_values",
+          "median_values",
+          "scale_values",
+          "scaled"
+        ],
+        "verification_status": "exact"
+      },
+      "task2": {
+        "manifest_task": "task2",
+        "feature_count_manifest": 371,
+        "class_names": [
+          "human_original",
+          "ai_generated"
+        ],
+        "positive_class_index": 1,
+        "bundle_sha_matches_manifest": true,
+        "preprocessing_keys": [
+          "constant_columns",
+          "dropped_columns",
+          "feature_names",
+          "fitted",
+          "mean_values",
+          "median_values",
+          "scale_values",
+          "scaled"
+        ],
+        "verification_status": "exact"
+      },
+      "task5": {
+        "manifest_task": "task5",
+        "feature_count_manifest": 371,
+        "class_names": [
+          "human_original",
+          "deep_ai_paraphrase"
+        ],
+        "positive_class_index": 1,
+        "bundle_sha_matches_manifest": true,
+        "preprocessing_keys": [
+          "constant_columns",
+          "dropped_columns",
+          "feature_names",
+          "fitted",
+          "mean_values",
+          "median_values",
+          "scale_values",
+          "scaled"
+        ],
+        "verification_status": "exact"
+      },
+      "biscope_ai_only": {
+        "manifest_task": "biscope_ai_only",
+        "feature_count_manifest": 375,
+        "class_names": [
+          "ai_original",
+          "ai_paraphrased"
+        ],
+        "positive_class_index": 1,
+        "bundle_sha_matches_manifest": true,
+        "preprocessing_keys": [
+          "constant_columns",
+          "dropped_columns",
+          "feature_names",
+          "fitted",
+          "mean_values",
+          "median_values",
+          "scale_values",
+          "scaled"
+        ],
+        "verification_status": "exact"
+      }
+    },
+    "deterministic_bundle_obj": {
+      "type": "DetectorBundle",
+      "feature_names": 371
+    },
+    "task_maps": {
+      "task1": {
+        "registry": [
+          "human_produced_paraphrase",
+          "llm_produced_paraphrase"
+        ],
+        "gnn_v2_config": [
+          "human_produced_paraphrase",
+          "llm_produced_paraphrase"
+        ],
+        "deterministic_manifest": [
+          "human_produced_paraphrase",
+          "llm_produced_paraphrase"
+        ],
+        "positive_registry": "llm_produced_paraphrase",
+        "positive_index": 1
+      },
+      "task2": {
+        "registry": [
+          "human_original",
+          "ai_generated"
+        ],
+        "gnn_v2_config": [
+          "human_original",
+          "ai_generated"
+        ],
+        "deterministic_manifest": [
+          "human_original",
+          "ai_generated"
+        ],
+        "positive_registry": "ai_generated",
+        "positive_index": 1
+      },
+      "task5": {
+        "registry": [
+          "human_original",
+          "deep_ai_paraphrase"
+        ],
+        "gnn_v2_config": [
+          "human_original",
+          "deep_ai_paraphrase"
+        ],
+        "deterministic_manifest": [
+          "human_original",
+          "deep_ai_paraphrase"
+        ],
+        "positive_registry": "deep_ai_paraphrase",
+        "positive_index": 1
+      },
+      "biscope_ai_only": {
+        "registry": [
+          "ai_original",
+          "ai_paraphrased"
+        ],
+        "gnn_v2_config": [
+          "ai_original",
+          "ai_paraphrased"
+        ],
+        "deterministic_manifest": [
+          "ai_original",
+          "ai_paraphrased"
+        ],
+        "positive_registry": "ai_paraphrased",
+        "positive_index": 1
+      }
+    },
+    "fusion_config": {
+      "task1": {
+        "selected_candidate": "deterministic+gnn_v2",
+        "selected_rule": "weighted",
+        "oof_threshold": 0.5,
+        "row_threshold": 0.5,
+        "row_weights": [
+          0.75,
+          0.25
+        ],
+        "row_stack_coef": [
+          [
+            6.339706665834263,
+            0.8336361482979424
+          ]
+        ],
+        "row_stack_intercept": -3.7838093232227523,
+        "registry_candidate": "deterministic+gnn_v2",
+        "registry_rule": "weighted",
+        "registry_families": [
+          "deterministic",
+          "gnn_v2"
+        ],
+        "registry_weights": [
+          0.75,
+          0.25
+        ],
+        "registry_stack_coef": [],
+        "registry_stack_intercept": null,
+        "registry_threshold": 0.5,
+        "match": true
+      },
+      "task2": {
+        "selected_candidate": "deterministic+gnn_v1+gnn_v2",
+        "selected_rule": "weighted",
+        "oof_threshold": 0.5,
+        "row_threshold": 0.5,
+        "row_weights": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "row_stack_coef": [
+          [
+            5.38765034506755,
+            1.2759391189951892,
+            1.699288383523383
+          ]
+        ],
+        "row_stack_intercept": -4.19806182729568,
+        "registry_candidate": "deterministic+gnn_v1+gnn_v2",
+        "registry_rule": "weighted",
+        "registry_families": [
+          "deterministic",
+          "gnn_v1",
+          "gnn_v2"
+        ],
+        "registry_weights": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "registry_stack_coef": [],
+        "registry_stack_intercept": null,
+        "registry_threshold": 0.5,
+        "match": true
+      },
+      "task5": {
+        "selected_candidate": "deterministic+gnn_v1",
+        "selected_rule": "stack",
+        "oof_threshold": 0.85,
+        "row_threshold": 0.85,
+        "row_weights": [
+          0.65,
+          0.35
+        ],
+        "row_stack_coef": [
+          [
+            7.36564189298425,
+            2.62483983419649
+          ]
+        ],
+        "row_stack_intercept": -4.75778679821465,
+        "registry_candidate": "deterministic+gnn_v1",
+        "registry_rule": "stack",
+        "registry_families": [
+          "deterministic",
+          "gnn_v1"
+        ],
+        "registry_weights": [
+          0.65,
+          0.35
+        ],
+        "registry_stack_coef": [
+          7.36564189298425,
+          2.62483983419649
+        ],
+        "registry_stack_intercept": -4.75778679821465,
+        "registry_threshold": 0.85,
+        "match": true
+      },
+      "biscope_ai_only": {
+        "selected_candidate": "deterministic+gnn_v1+gnn_v2",
+        "selected_rule": "weighted",
+        "oof_threshold": 0.5,
+        "row_threshold": 0.5,
+        "row_weights": [
+          0.3,
+          0.55,
+          0.15
+        ],
+        "row_stack_coef": [
+          [
+            2.210601510205423,
+            2.896968726475022,
+            1.5892659104529396
+          ]
+        ],
+        "row_stack_intercept": -3.192969707730983,
+        "registry_candidate": "deterministic+gnn_v1+gnn_v2",
+        "registry_rule": "weighted",
+        "registry_families": [
+          "deterministic",
+          "gnn_v1",
+          "gnn_v2"
+        ],
+        "registry_weights": [
+          0.3,
+          0.55,
+          0.15
+        ],
+        "registry_stack_coef": [],
+        "registry_stack_intercept": null,
+        "registry_threshold": 0.5,
+        "match": true
+      }
+    },
+    "fusion_recompute": {
+      "task1": {
+        "n": 395,
+        "saved_rows": 395,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement": 1.0,
+        "candidate_file": "fusion_task1_deterministic+gnn_v2_weighted_outer.jsonl"
+      },
+      "task2": {
+        "n": 328,
+        "saved_rows": 328,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement": 1.0,
+        "candidate_file": "fusion_task2_deterministic+gnn_v1+gnn_v2_weighted_outer.jsonl"
+      },
+      "task5": {
+        "n": 703,
+        "saved_rows": 703,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "label_agreement": 1.0,
+        "candidate_file": "fusion_task5_deterministic+gnn_v1_stack_outer.jsonl"
+      },
+      "biscope_ai_only": {
+        "n": 518,
+        "saved_rows": 518,
+        "max_abs_diff": 1.1102230246251565e-16,
+        "mean_abs_diff": 1.4654729596282834e-17,
+        "label_agreement": 1.0,
+        "candidate_file": "fusion_biscope_ai_only_deterministic+gnn_v1+gnn_v2_weighted_outer.jsonl"
+      }
+    },
+    "artifact_paths": {
+      "V1_CHECKPOINTS": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\v1\\outer\\checkpoints",
+        "exists": true
+      },
+      "V1_VOCABULARIES": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\v1\\outer\\vocabularies",
+        "exists": true
+      },
+      "V1_BUNDLES": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\bundles\\v1\\outer\\pt_aug",
+        "exists": true
+      },
+      "V1_EMBEDDINGS": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\v1\\outer\\embeddings",
+        "exists": true
+      },
+      "V2_CHECKPOINTS": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\v2\\outer\\checkpoints",
+        "exists": true
+      },
+      "V2_BUNDLES": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\bundles\\v2\\outer",
+        "exists": true
+      },
+      "V2_STATIC": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\bundles\\v2\\outer\\bert_static",
+        "exists": true
+      },
+      "GRAPH_BUILD_REPORT": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\gnn\\generated\\strict\\manifests\\graph_build_report.json",
+        "exists": true
+      },
+      "GRAPH_CONFIG": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\configs\\graph_config.yaml",
+        "exists": true
+      },
+      "V1_CONFIG": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\configs\\gnn_config.yaml",
+        "exists": true
+      },
+      "V2_CONFIG": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\mvgr-ai-gnn-v2\\configs\\gnn_v2_config.yaml",
+        "exists": true
+      },
+      "FUSION_SPLITS": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\splits\\fusion_splits.json",
+        "exists": true
+      },
+      "FEATURE_MATRIX": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\data\\processed\\fingerprinting_10k\\fused_multiview_features.csv",
+        "exists": true
+      },
+      "GLTR_DIR": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\models\\gltr\\gpt2",
+        "exists": true
+      },
+      "DATASET": {
+        "path": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\10000.csv",
+        "exists": true
+      }
+    }
+  }
+}
