@@ -1,0 +1,290 @@
+{
+  "biscope_ai_only|fold0|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 15,
+      "finalist_run_id": "full_embbert_biscope_ai_only_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_biscope_ai_only_fold0_s43.jsonl",
+      "training_seconds": 62.702,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 11,
+      "finalist_run_id": "full_embbert_biscope_ai_only_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_biscope_ai_only_fold0_s43.jsonl",
+      "training_seconds": 35.623,
+      "variant": "full_embbert"
+    }
+  },
+  "biscope_ai_only|fold1|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 10,
+      "finalist_run_id": "full_embbert_biscope_ai_only_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_biscope_ai_only_fold1_s43.jsonl",
+      "training_seconds": 47.116,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 24,
+      "finalist_run_id": "full_embbert_biscope_ai_only_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_biscope_ai_only_fold1_s43.jsonl",
+      "training_seconds": 64.018,
+      "variant": "full_embbert"
+    }
+  },
+  "biscope_ai_only|fold2|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 9,
+      "finalist_run_id": "full_embbert_biscope_ai_only_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_biscope_ai_only_fold2_s43.jsonl",
+      "training_seconds": 43.423,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 7,
+      "finalist_run_id": "full_embbert_biscope_ai_only_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_biscope_ai_only_fold2_s43.jsonl",
+      "training_seconds": 25.877,
+      "variant": "full_embbert"
+    }
+  },
+  "biscope_ai_only|outer|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 23,
+      "finalist_run_id": "full_embbert_biscope_ai_only_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_biscope_ai_only_outer_s43.jsonl",
+      "training_seconds": 132.394,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 9,
+      "finalist_run_id": "full_embbert_biscope_ai_only_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_biscope_ai_only_outer_s43.jsonl",
+      "training_seconds": 39.665,
+      "variant": "full_embbert"
+    }
+  },
+  "task1|fold0|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 11,
+      "finalist_run_id": "full_embbert_task1_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task1_fold0_s43.jsonl",
+      "training_seconds": 7.586,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 12,
+      "finalist_run_id": "full_embbert_task1_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task1_fold0_s43.jsonl",
+      "training_seconds": 8.189,
+      "variant": "full_embbert"
+    }
+  },
+  "task1|fold1|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 10,
+      "finalist_run_id": "full_embbert_task1_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task1_fold1_s43.jsonl",
+      "training_seconds": 7.04,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 10,
+      "finalist_run_id": "full_embbert_task1_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task1_fold1_s43.jsonl",
+      "training_seconds": 7.608,
+      "variant": "full_embbert"
+    }
+  },
+  "task1|fold2|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 15,
+      "finalist_run_id": "full_embbert_task1_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task1_fold2_s43.jsonl",
+      "training_seconds": 9.486,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 17,
+      "finalist_run_id": "full_embbert_task1_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task1_fold2_s43.jsonl",
+      "training_seconds": 10.0,
+      "variant": "full_embbert"
+    }
+  },
+  "task1|outer|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 7,
+      "finalist_run_id": "full_embbert_task1_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task1_outer_s43.jsonl",
+      "training_seconds": 6.702,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 14,
+      "finalist_run_id": "full_embbert_task1_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task1_outer_s43.jsonl",
+      "training_seconds": 11.029,
+      "variant": "full_embbert"
+    }
+  },
+  "task2|fold0|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 9,
+      "finalist_run_id": "full_embbert_task2_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task2_fold0_s43.jsonl",
+      "training_seconds": 5.525,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gcn",
+      "best_epoch": 14,
+      "finalist_run_id": "full_embbert_task2_syntactic_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task2_fold0_s43.jsonl",
+      "training_seconds": 8.341,
+      "variant": "full_embbert"
+    }
+  },
+  "task2|fold1|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 18,
+      "finalist_run_id": "full_embbert_task2_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task2_fold1_s43.jsonl",
+      "training_seconds": 8.978,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gcn",
+      "best_epoch": 1,
+      "finalist_run_id": "full_embbert_task2_syntactic_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task2_fold1_s43.jsonl",
+      "training_seconds": 2.836,
+      "variant": "full_embbert"
+    }
+  },
+  "task2|fold2|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 13,
+      "finalist_run_id": "full_embbert_task2_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task2_fold2_s43.jsonl",
+      "training_seconds": 8.057,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gcn",
+      "best_epoch": 17,
+      "finalist_run_id": "full_embbert_task2_syntactic_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task2_fold2_s43.jsonl",
+      "training_seconds": 10.533,
+      "variant": "full_embbert"
+    }
+  },
+  "task2|outer|43": {
+    "lexical": {
+      "architecture": "sage",
+      "best_epoch": 9,
+      "finalist_run_id": "full_embbert_task2_lexical_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task2_outer_s43.jsonl",
+      "training_seconds": 7.19,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gcn",
+      "best_epoch": 14,
+      "finalist_run_id": "full_embbert_task2_syntactic_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task2_outer_s43.jsonl",
+      "training_seconds": 10.16,
+      "variant": "full_embbert"
+    }
+  },
+  "task5|fold0|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 6,
+      "finalist_run_id": "full_embbert_task5_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task5_fold0_s43.jsonl",
+      "training_seconds": 14.999,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gat",
+      "best_epoch": 9,
+      "finalist_run_id": "full_focal_task5_syntactic_gat_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task5_fold0_s43.jsonl",
+      "training_seconds": 35.043,
+      "variant": "full_focal"
+    }
+  },
+  "task5|fold1|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 1,
+      "finalist_run_id": "full_embbert_task5_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task5_fold1_s43.jsonl",
+      "training_seconds": 15.237,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gat",
+      "best_epoch": 30,
+      "finalist_run_id": "full_focal_task5_syntactic_gat_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task5_fold1_s43.jsonl",
+      "training_seconds": 93.131,
+      "variant": "full_focal"
+    }
+  },
+  "task5|fold2|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 7,
+      "finalist_run_id": "full_embbert_task5_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task5_fold2_s43.jsonl",
+      "training_seconds": 22.893,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gat",
+      "best_epoch": 20,
+      "finalist_run_id": "full_focal_task5_syntactic_gat_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task5_fold2_s43.jsonl",
+      "training_seconds": 64.942,
+      "variant": "full_focal"
+    }
+  },
+  "task5|outer|43": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 8,
+      "finalist_run_id": "full_embbert_task5_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task5_outer_s43.jsonl",
+      "training_seconds": 15.736,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gat",
+      "best_epoch": 17,
+      "finalist_run_id": "full_focal_task5_syntactic_gat_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task5_outer_s43.jsonl",
+      "training_seconds": 37.704,
+      "variant": "full_focal"
+    }
+  }
+}

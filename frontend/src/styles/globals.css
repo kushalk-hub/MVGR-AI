@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-lavender: #F3E8FF; --color-lilac: #E9D5FF; --color-purple: #C084FC;
+  --color-violet: #9333EA; --color-deep: #7C3AED; --color-blush: #F5D0FE; --color-ink: #171329;
+}
+html, body { margin: 0; overflow-x: hidden; background: #F3E8FF; color: #171329; font-family: var(--font-sans); }
+.dash-bg { background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)), url(/images/mvgr-background.png) center/cover fixed; }
+.dash-banner { background: #efe3fd url(/images/dashboard-banner.webp) right center/cover no-repeat; }

@@ -38,9 +38,12 @@ experiments/runs/*
 !experiments/**/.gitkeep
 reports/generated/*
 !reports/generated/.gitkeep
+reports/gnn/generated/
 
 # --- Models and build outputs ---------------------------------------------
 models/
+!graph_model/models/
+!graph_model/models/*.py
 artifacts/
 *.ckpt
 *.pt
@@ -54,3 +57,8 @@ artifacts/
 .mypy_cache/
 .coverage
 htmlcov/
+
+# --- Frontend build outputs --------------------------------------------------
+node_modules/
+frontend/dist/
+*.tsbuildinfo

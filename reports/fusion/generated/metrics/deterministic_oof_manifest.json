@@ -1,0 +1,82 @@
+{
+  "biscope_ai_only|fold0": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_biscope_ai_only_fold0_s42.jsonl"
+  },
+  "biscope_ai_only|fold1": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_biscope_ai_only_fold1_s42.jsonl"
+  },
+  "biscope_ai_only|fold2": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_biscope_ai_only_fold2_s42.jsonl"
+  },
+  "biscope_ai_only|outer": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_biscope_ai_only_outer_s42.jsonl"
+  },
+  "task1|fold0": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task1_fold0_s42.jsonl"
+  },
+  "task1|fold1": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task1_fold1_s42.jsonl"
+  },
+  "task1|fold2": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task1_fold2_s42.jsonl"
+  },
+  "task1|outer": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task1_outer_s42.jsonl"
+  },
+  "task2|fold0": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task2_fold0_s42.jsonl"
+  },
+  "task2|fold1": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task2_fold1_s42.jsonl"
+  },
+  "task2|fold2": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task2_fold2_s42.jsonl"
+  },
+  "task2|outer": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task2_outer_s42.jsonl"
+  },
+  "task5|fold0": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task5_fold0_s42.jsonl"
+  },
+  "task5|fold1": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task5_fold1_s42.jsonl"
+  },
+  "task5|fold2": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task5_fold2_s42.jsonl"
+  },
+  "task5|outer": {
+    "cached": true,
+    "n_train": null,
+    "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\deterministic_task5_outer_s42.jsonl"
+  }
+}

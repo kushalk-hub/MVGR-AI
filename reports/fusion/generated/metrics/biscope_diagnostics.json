@@ -1,0 +1,828 @@
+{
+  "finalist_evidence": {
+    "v1_best": [
+      {
+        "architecture": "gcn",
+        "best_epoch": 19,
+        "checkpoint": {
+          "epoch": 19,
+          "path": "reports\\gnn\\generated\\strict\\checkpoints\\full_embbert_biscope_ai_only_lexical_gcn_s42.pt",
+          "sha256": "8b8afb6ed8d1413605f3325a7051e4cdad0290c16216eda3bcf7bc47fdd36c01",
+          "size_bytes": 8810003
+        },
+        "confusion_path": "reports\\gnn\\generated\\strict\\figures\\full_embbert_biscope_ai_only_lexical_gcn_s42_confusion.png",
+        "curves_path": "reports\\gnn\\generated\\strict\\figures\\full_embbert_biscope_ai_only_lexical_gcn_s42_curves.png",
+        "device": "cpu",
+        "duration_seconds": 141.37,
+        "embedding_source": "bert_tiny",
+        "epochs_completed": 24,
+        "feature_mode": "aug",
+        "history_path": "reports\\gnn\\generated\\strict\\metrics\\full_embbert_biscope_ai_only_lexical_gcn_s42_history.json",
+        "label_smoothing": 0.0,
+        "loss_type": "bce",
+        "metrics": {
+          "accuracy": 0.8011583011583011,
+          "balanced_accuracy": 0.8036234155954673,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              216,
+              33
+            ],
+            [
+              70,
+              199
+            ]
+          ],
+          "f1_macro": 0.8009439065793647,
+          "f1_weighted": 0.8006916776629688,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.8074766355140187,
+              "precision": 0.7552447552447552,
+              "recall": 0.8674698795180723,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7944111776447106,
+              "precision": 0.8577586206896551,
+              "recall": 0.7397769516728625,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.900684546383316,
+          "precision": 0.8577586206896551,
+          "recall": 0.7397769516728625,
+          "roc_auc": 0.8767113061913079,
+          "threshold": 0.5,
+          "val_loss": 0.43460301715434746
+        },
+        "metrics_at_tuned_threshold": {
+          "accuracy": 0.805019305019305,
+          "balanced_accuracy": 0.8039070781266329,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              193,
+              56
+            ],
+            [
+              45,
+              224
+            ]
+          ],
+          "f1_macro": 0.8043184733863699,
+          "f1_weighted": 0.8047706228269732,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7926078028747433,
+              "precision": 0.8109243697478992,
+              "recall": 0.7751004016064257,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.8160291438979964,
+              "precision": 0.8,
+              "recall": 0.8327137546468402,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.900684546383316,
+          "precision": 0.8,
+          "recall": 0.8327137546468402,
+          "roc_auc": 0.8767113061913079,
+          "threshold": 0.3
+        },
+        "n_train": 2075,
+        "n_val": 518,
+        "pooling": "mean",
+        "positive_class_weight": 0.928438663482666,
+        "rss_bytes": 903147520,
+        "run_id": "full_embbert_biscope_ai_only_lexical_gcn_s42",
+        "seed": 42,
+        "stopped_early": true,
+        "track": "biscope_ai_only",
+        "tuned_f1_macro": 0.8043184733863699,
+        "tuned_threshold": 0.3,
+        "use_edge_attr": true,
+        "use_edge_rel": false,
+        "view": "lexical",
+        "vocabulary_size": 16712
+      },
+      {
+        "architecture": "sage",
+        "best_epoch": 13,
+        "checkpoint": {
+          "epoch": 13,
+          "path": "reports\\gnn\\generated\\strict\\checkpoints\\full_embbert_biscope_ai_only_syntactic_sage_s42.pt",
+          "sha256": "7c26f75a38bc089838c78668ee65ace65dfdbff8d198b4744b71716da600bd0a",
+          "size_bytes": 9380044
+        },
+        "confusion_path": "reports\\gnn\\generated\\strict\\figures\\full_embbert_biscope_ai_only_syntactic_sage_s42_confusion.png",
+        "curves_path": "reports\\gnn\\generated\\strict\\figures\\full_embbert_biscope_ai_only_syntactic_sage_s42_curves.png",
+        "device": "cpu",
+        "duration_seconds": 91.497,
+        "embedding_source": "bert_tiny",
+        "epochs_completed": 18,
+        "feature_mode": "aug",
+        "history_path": "reports\\gnn\\generated\\strict\\metrics\\full_embbert_biscope_ai_only_syntactic_sage_s42_history.json",
+        "label_smoothing": 0.0,
+        "loss_type": "bce",
+        "metrics": {
+          "accuracy": 0.7799227799227799,
+          "balanced_accuracy": 0.7812364700437437,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              203,
+              46
+            ],
+            [
+              68,
+              201
+            ]
+          ],
+          "f1_macro": 0.7799194991055456,
+          "f1_weighted": 0.7798866909332026,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7807692307692308,
+              "precision": 0.7490774907749077,
+              "recall": 0.8152610441767069,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7790697674418605,
+              "precision": 0.8137651821862348,
+              "recall": 0.7472118959107806,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.8323736129139898,
+          "precision": 0.8137651821862348,
+          "recall": 0.7472118959107806,
+          "roc_auc": 0.8251892327675011,
+          "threshold": 0.5,
+          "val_loss": 0.49628300659905067
+        },
+        "metrics_at_tuned_threshold": {
+          "accuracy": 0.7837837837837838,
+          "balanced_accuracy": 0.7849539421627029,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              203,
+              46
+            ],
+            [
+              66,
+              203
+            ]
+          ],
+          "f1_macro": 0.7837837837837838,
+          "f1_weighted": 0.7837837837837838,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7837837837837838,
+              "precision": 0.7546468401486989,
+              "recall": 0.8152610441767069,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7837837837837838,
+              "precision": 0.8152610441767069,
+              "recall": 0.7546468401486989,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.8323736129139898,
+          "precision": 0.8152610441767069,
+          "recall": 0.7546468401486989,
+          "roc_auc": 0.8251892327675011,
+          "threshold": 0.49
+        },
+        "n_train": 2075,
+        "n_val": 518,
+        "pooling": "mean",
+        "positive_class_weight": 0.928438663482666,
+        "rss_bytes": 717914112,
+        "run_id": "full_embbert_biscope_ai_only_syntactic_sage_s42",
+        "seed": 42,
+        "stopped_early": true,
+        "track": "biscope_ai_only",
+        "tuned_f1_macro": 0.7837837837837838,
+        "tuned_threshold": 0.49,
+        "use_edge_attr": true,
+        "use_edge_rel": false,
+        "view": "syntactic",
+        "vocabulary_size": 17610
+      },
+      {
+        "architecture": "gcn",
+        "best_epoch": 10,
+        "checkpoint": {
+          "epoch": 10,
+          "path": "reports\\gnn\\generated\\strict\\checkpoints\\full_focal_biscope_ai_only_lexical_gcn_s42.pt",
+          "sha256": "3775a8414f7d6212a0aca70e1ee64a6f0bb1df354c4f716dc9d08dd77687c4d6",
+          "size_bytes": 6597877
+        },
+        "confusion_path": "reports\\gnn\\generated\\strict\\figures\\full_focal_biscope_ai_only_lexical_gcn_s42_confusion.png",
+        "curves_path": "reports\\gnn\\generated\\strict\\figures\\full_focal_biscope_ai_only_lexical_gcn_s42_curves.png",
+        "device": "cpu",
+        "duration_seconds": 78.114,
+        "embedding_source": "learned",
+        "epochs_completed": 15,
+        "feature_mode": "aug",
+        "history_path": "reports\\gnn\\generated\\strict\\metrics\\full_focal_biscope_ai_only_lexical_gcn_s42_history.json",
+        "label_smoothing": 0.05,
+        "loss_type": "focal",
+        "metrics": {
+          "accuracy": 0.7741312741312741,
+          "balanced_accuracy": 0.7732715247607531,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              187,
+              62
+            ],
+            [
+              55,
+              214
+            ]
+          ],
+          "f1_macro": 0.7735159476073918,
+          "f1_weighted": 0.7739717450324898,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7617107942973523,
+              "precision": 0.7727272727272727,
+              "recall": 0.751004016064257,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7853211009174312,
+              "precision": 0.7753623188405797,
+              "recall": 0.7955390334572491,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.8268390346673649,
+          "precision": 0.7753623188405797,
+          "recall": 0.7955390334572491,
+          "roc_auc": 0.8258909242919634,
+          "threshold": 0.5,
+          "val_loss": 0.2591573147779208
+        },
+        "metrics_at_tuned_threshold": {
+          "accuracy": 0.7741312741312741,
+          "balanced_accuracy": 0.7732715247607531,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              187,
+              62
+            ],
+            [
+              55,
+              214
+            ]
+          ],
+          "f1_macro": 0.7735159476073918,
+          "f1_weighted": 0.7739717450324898,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7617107942973523,
+              "precision": 0.7727272727272727,
+              "recall": 0.751004016064257,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7853211009174312,
+              "precision": 0.7753623188405797,
+              "recall": 0.7955390334572491,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.8268390346673649,
+          "precision": 0.7753623188405797,
+          "recall": 0.7955390334572491,
+          "roc_auc": 0.8258909242919634,
+          "threshold": 0.5
+        },
+        "n_train": 2075,
+        "n_val": 518,
+        "pooling": "mean",
+        "positive_class_weight": 0.928438663482666,
+        "rss_bytes": 857882624,
+        "run_id": "full_focal_biscope_ai_only_lexical_gcn_s42",
+        "seed": 42,
+        "stopped_early": true,
+        "track": "biscope_ai_only",
+        "tuned_f1_macro": 0.7735159476073918,
+        "tuned_threshold": 0.5,
+        "use_edge_attr": true,
+        "use_edge_rel": false,
+        "view": "lexical",
+        "vocabulary_size": 16712
+      }
+    ],
+    "v2_best": [
+      {
+        "aggregator": "n/a",
+        "architecture": "gcn",
+        "attention_heads": 2,
+        "best_epoch": 9,
+        "checkpoint": {
+          "epoch": 9,
+          "path": "mvgr-ai-gnn-v2\\checkpoints\\GNN09_BISCOPE_AI_ONLY_LEXICAL_S43.pt",
+          "sha256": "e0828d6fe44890f81f6b5094e6716e14623ed80e9448bd7c2d1d80498c0bd1ac",
+          "size_bytes": 8665494
+        },
+        "device": "cpu",
+        "dropout": 0.2,
+        "epochs_completed": 10,
+        "experiment": "GNN09",
+        "graph_mod": "base",
+        "hidden_dim": 32,
+        "history_path": "reports\\gnn_v2\\generated\\metrics\\GNN09_BISCOPE_AI_ONLY_LEXICAL_S43_history.json",
+        "inference_seconds": 0.2828,
+        "label_smoothing": 0.0,
+        "layer_norm": true,
+        "layers": 2,
+        "learning_rate": 0.0007341732292197032,
+        "loss_type": "bce",
+        "metrics": {
+          "accuracy": 0.7799227799227799,
+          "balanced_accuracy": 0.7819829503889162,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              208,
+              41
+            ],
+            [
+              73,
+              196
+            ]
+          ],
+          "f1_macro": 0.7798046088448057,
+          "f1_weighted": 0.7796076570481821,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7849056603773585,
+              "precision": 0.7402135231316725,
+              "recall": 0.8353413654618473,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7747035573122529,
+              "precision": 0.8270042194092827,
+              "recall": 0.7286245353159851,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.857070276747311,
+          "precision": 0.8270042194092827,
+          "recall": 0.7286245353159851,
+          "roc_auc": 0.8314148788462399,
+          "threshold": 0.5,
+          "val_loss": 0.4861230999806673
+        },
+        "n_train": 2075,
+        "n_val": 518,
+        "node_features": {
+          "context": false,
+          "dep_rel": false,
+          "embedding_source": "bert_tiny",
+          "numeric": [
+            "is_stopword",
+            "is_punctuation",
+            "position_norm",
+            "degree_norm",
+            "edge_weight_mean",
+            "edge_distance_mean"
+          ],
+          "pos": false,
+          "position_bucket": false
+        },
+        "num_relations": 3,
+        "optimizer": "adam",
+        "pooling": "attn",
+        "prediction_path": "reports\\gnn_v2\\generated\\predictions\\GNN09_BISCOPE_AI_ONLY_LEXICAL_S43_validation.jsonl",
+        "residual": true,
+        "run_id": "GNN09_BISCOPE_AI_ONLY_LEXICAL_S43",
+        "schedule": "cosine",
+        "seed": 43,
+        "stopped_early": false,
+        "track": "biscope_ai_only",
+        "training_seconds": 24.823,
+        "view": "lexical",
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "vocabulary_size": 16712,
+        "warmup_ratio": 0.05,
+        "weight_decay": 6.516990611177177e-05
+      },
+      {
+        "aggregator": "n/a",
+        "architecture": "gcn",
+        "attention_heads": 2,
+        "best_epoch": 10,
+        "checkpoint": {
+          "epoch": 10,
+          "path": "mvgr-ai-gnn-v2\\checkpoints\\GNN08_BISCOPE_AI_ONLY_LEXICAL_BERT_STATIC.pt",
+          "sha256": "99bfdd166e88df459119e3fdb31ea09f78e696d0ea7b699961b5e6d9264ce80f",
+          "size_bytes": 8666062
+        },
+        "device": "cpu",
+        "dropout": 0.2,
+        "epochs_completed": 10,
+        "experiment": "GNN08",
+        "graph_mod": "base",
+        "hidden_dim": 32,
+        "history_path": "reports\\gnn_v2\\generated\\metrics\\GNN08_BISCOPE_AI_ONLY_LEXICAL_BERT_STATIC_history.json",
+        "inference_seconds": 0.2775,
+        "label_smoothing": 0.0,
+        "layer_norm": true,
+        "layers": 2,
+        "learning_rate": 0.0007341732292197032,
+        "loss_type": "bce",
+        "metrics": {
+          "accuracy": 0.7799227799227799,
+          "balanced_accuracy": 0.7825801346650543,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              212,
+              37
+            ],
+            [
+              77,
+              192
+            ]
+          ],
+          "f1_macro": 0.7795942132843643,
+          "f1_weighted": 0.7792656466459486,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7881040892193308,
+              "precision": 0.7335640138408305,
+              "recall": 0.8514056224899599,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7710843373493976,
+              "precision": 0.8384279475982532,
+              "recall": 0.7137546468401487,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.8792258579707746,
+          "precision": 0.8384279475982532,
+          "recall": 0.7137546468401487,
+          "roc_auc": 0.8457323718666487,
+          "threshold": 0.5,
+          "val_loss": 0.46321868965524504
+        },
+        "n_train": 2075,
+        "n_val": 518,
+        "node_features": {
+          "context": false,
+          "dep_rel": false,
+          "embedding_source": "bert_tiny",
+          "numeric": [
+            "is_stopword",
+            "is_punctuation",
+            "position_norm",
+            "degree_norm",
+            "edge_weight_mean",
+            "edge_distance_mean"
+          ],
+          "pos": false,
+          "position_bucket": false
+        },
+        "num_relations": 3,
+        "optimizer": "adam",
+        "pooling": "attn",
+        "prediction_path": "reports\\gnn_v2\\generated\\predictions\\GNN08_BISCOPE_AI_ONLY_LEXICAL_BERT_STATIC_validation.jsonl",
+        "residual": true,
+        "run_id": "GNN08_BISCOPE_AI_ONLY_LEXICAL_BERT_STATIC",
+        "schedule": "cosine",
+        "seed": 42,
+        "stopped_early": false,
+        "track": "biscope_ai_only",
+        "training_seconds": 26.85,
+        "view": "lexical",
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "vocabulary_size": 16712,
+        "warmup_ratio": 0.05,
+        "weight_decay": 6.516990611177177e-05
+      },
+      {
+        "aggregator": "n/a",
+        "architecture": "gcn",
+        "attention_heads": 2,
+        "best_epoch": 10,
+        "checkpoint": {
+          "epoch": 10,
+          "path": "mvgr-ai-gnn-v2\\checkpoints\\GNN09_BISCOPE_AI_ONLY_LEXICAL_S42.pt",
+          "sha256": "0f64b0dc33541c27d12a69bd8c280d358de0b427eedb6e423f3b78487b0b6ee6",
+          "size_bytes": 8665494
+        },
+        "device": "cpu",
+        "dropout": 0.2,
+        "epochs_completed": 10,
+        "experiment": "GNN09",
+        "graph_mod": "base",
+        "hidden_dim": 32,
+        "history_path": "reports\\gnn_v2\\generated\\metrics\\GNN09_BISCOPE_AI_ONLY_LEXICAL_S42_history.json",
+        "inference_seconds": 0.2831,
+        "label_smoothing": 0.0,
+        "layer_norm": true,
+        "layers": 2,
+        "learning_rate": 0.0007341732292197032,
+        "loss_type": "bce",
+        "metrics": {
+          "accuracy": 0.7799227799227799,
+          "balanced_accuracy": 0.7825801346650543,
+          "classes_present": [
+            0,
+            1
+          ],
+          "confusion_matrix": [
+            [
+              212,
+              37
+            ],
+            [
+              77,
+              192
+            ]
+          ],
+          "f1_macro": 0.7795942132843643,
+          "f1_weighted": 0.7792656466459486,
+          "n_samples": 518,
+          "per_class": {
+            "0": {
+              "f1": 0.7881040892193308,
+              "precision": 0.7335640138408305,
+              "recall": 0.8514056224899599,
+              "support": 249
+            },
+            "1": {
+              "f1": 0.7710843373493976,
+              "precision": 0.8384279475982532,
+              "recall": 0.7137546468401487,
+              "support": 269
+            }
+          },
+          "pr_auc": 0.8792258579707746,
+          "precision": 0.8384279475982532,
+          "recall": 0.7137546468401487,
+          "roc_auc": 0.8457323718666487,
+          "threshold": 0.5,
+          "val_loss": 0.46321868965524504
+        },
+        "n_train": 2075,
+        "n_val": 518,
+        "node_features": {
+          "context": false,
+          "dep_rel": false,
+          "embedding_source": "bert_tiny",
+          "numeric": [
+            "is_stopword",
+            "is_punctuation",
+            "position_norm",
+            "degree_norm",
+            "edge_weight_mean",
+            "edge_distance_mean"
+          ],
+          "pos": false,
+          "position_bucket": false
+        },
+        "num_relations": 3,
+        "optimizer": "adam",
+        "pooling": "attn",
+        "prediction_path": "reports\\gnn_v2\\generated\\predictions\\GNN09_BISCOPE_AI_ONLY_LEXICAL_S42_validation.jsonl",
+        "residual": true,
+        "run_id": "GNN09_BISCOPE_AI_ONLY_LEXICAL_S42",
+        "schedule": "cosine",
+        "seed": 42,
+        "stopped_early": false,
+        "track": "biscope_ai_only",
+        "training_seconds": 24.446,
+        "view": "lexical",
+        "vocabulary_sha256": "c44ae55abc85d5e3237c6b03d1f135574de908f718c8075c3fc8ca4b441296e4",
+        "vocabulary_size": 16712,
+        "warmup_ratio": 0.05,
+        "weight_decay": 6.516990611177177e-05
+      }
+    ]
+  },
+  "graph_sizes": {
+    "v1": {
+      "lexical": {
+        "mean_edges": 1848.7088314693406,
+        "mean_nodes": 144.315464712688,
+        "median_nodes": 94.0,
+        "n_graphs": 2593,
+        "vocabulary_size": 16712
+      },
+      "syntactic": {
+        "mean_edges": 256.1939838025453,
+        "mean_nodes": 270.32240647898186,
+        "median_nodes": 134.0,
+        "n_graphs": 2593,
+        "vocabulary_size": 17610
+      }
+    },
+    "v2": {
+      "lexical": {
+        "mean_edges": 1848.7088314693406,
+        "mean_nodes": 144.315464712688,
+        "median_nodes": 94.0,
+        "n_graphs": 2593,
+        "vocabulary_size": 16712
+      },
+      "syntactic": {
+        "mean_edges": 256.1939838025453,
+        "mean_nodes": 270.32240647898186,
+        "median_nodes": 134.0,
+        "n_graphs": 2593,
+        "vocabulary_size": 17610
+      }
+    }
+  },
+  "training_duration": {
+    "v1_mean_seconds": 116.83912500000001,
+    "v2_mean_seconds": 43.399890625
+  },
+  "validation_metrics": {
+    "deterministic": {
+      "accuracy": 0.7876447876447876,
+      "balanced_accuracy": 0.7880742300055239,
+      "classes_present": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          199,
+          50
+        ],
+        [
+          60,
+          209
+        ]
+      ],
+      "f1_macro": 0.7875656167979003,
+      "f1_weighted": 0.7877239584916751,
+      "n_samples": 518,
+      "oof_fold_f1_macro": [
+        0.7870078946540715,
+        0.7523932680899681,
+        0.7918449197860962
+      ],
+      "per_class": {
+        "0": {
+          "f1": 0.7834645669291339,
+          "precision": 0.7683397683397684,
+          "recall": 0.7991967871485943,
+          "support": 249
+        },
+        "1": {
+          "f1": 0.7916666666666666,
+          "precision": 0.806949806949807,
+          "recall": 0.7769516728624535,
+          "support": 269
+        }
+      },
+      "pr_auc": 0.8890521424484403,
+      "precision": 0.806949806949807,
+      "recall": 0.7769516728624535,
+      "roc_auc": 0.8725758050790523,
+      "threshold": 0.5
+    },
+    "gnn_v1": {
+      "accuracy": 0.8127413127413128,
+      "balanced_accuracy": 0.8153730162284827,
+      "classes_present": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          220,
+          29
+        ],
+        [
+          68,
+          201
+        ]
+      ],
+      "f1_macro": 0.812489037665648,
+      "f1_weighted": 0.8122234849544218,
+      "n_samples": 518,
+      "oof_fold_f1_macro": [
+        0.7885166862317625,
+        0.7946879283254773,
+        0.7788975785989496
+      ],
+      "per_class": {
+        "0": {
+          "f1": 0.819366852886406,
+          "precision": 0.7638888888888888,
+          "recall": 0.8835341365461847,
+          "support": 249
+        },
+        "1": {
+          "f1": 0.8056112224448898,
+          "precision": 0.8739130434782608,
+          "recall": 0.7472118959107806,
+          "support": 269
+        }
+      },
+      "pr_auc": 0.905756125005285,
+      "precision": 0.8739130434782608,
+      "recall": 0.7472118959107806,
+      "roc_auc": 0.8884459772174198,
+      "threshold": 0.5
+    },
+    "gnn_v2": {
+      "accuracy": 0.8088803088803089,
+      "balanced_accuracy": 0.8094161030740061,
+      "classes_present": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          205,
+          44
+        ],
+        [
+          55,
+          214
+        ]
+      ],
+      "f1_macro": 0.8088225974209952,
+      "f1_weighted": 0.808950845108359,
+      "n_samples": 518,
+      "oof_fold_f1_macro": [
+        0.7916024395147778,
+        0.7845520555816747,
+        0.7788975785989496
+      ],
+      "per_class": {
+        "0": {
+          "f1": 0.8055009823182712,
+          "precision": 0.7884615384615384,
+          "recall": 0.8232931726907631,
+          "support": 249
+        },
+        "1": {
+          "f1": 0.8121442125237192,
+          "precision": 0.8294573643410853,
+          "recall": 0.7955390334572491,
+          "support": 269
+        }
+      },
+      "pr_auc": 0.9041381597342528,
+      "precision": 0.8294573643410853,
+      "recall": 0.7955390334572491,
+      "roc_auc": 0.8850868156641436,
+      "threshold": 0.5
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "all_predictions_label_free": true,
+  "dataset_sha256": "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9",
+  "dataset_sha256_valid": true,
+  "fusion_output_root": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion",
+  "nonempty_test_partitions": [],
+  "prediction_schema_violations": [],
+  "protected_artifacts_changed": [],
+  "verification_passed": true
+}

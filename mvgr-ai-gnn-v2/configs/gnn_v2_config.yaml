@@ -1,0 +1,125 @@
+# MVGR-AI GNN v2 -- isolated experimental branch.
+# Nothing in this file is read by the finalized deterministic pipeline or by
+# the validated GNN v1 branch (graph_model/ + scripts/train_gnn.py).
+
+schema_version: "2.0.0"
+
+dataset:
+  path: 10000.csv
+  text_column: text
+  id_column: sample_id
+  sha256: "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9"
+
+execution:
+  device: cpu                 # enforced by config.load_config; CUDA never requested
+  seeds: [42]                 # default single seed; multi-seed grids override
+  deterministic: true
+  num_threads: 4
+  num_workers: 0
+
+graph:
+  # v1 build is read-only evidence; v2 never rewrites these exports.
+  graph_config_path: configs/graph_config.yaml
+  v1_build_report: reports/gnn/generated/manifests/graph_build_report.json
+  v1_export_root: data/derived/gnn/graphs
+  views: [lexical, syntactic]
+  bundle_root: mvgr-ai-gnn-v2/data/bundles
+  max_nodes_per_graph: 512     # guard against pathological density
+  max_edges_per_graph: 4096
+
+split:
+  # Identical strict connected-component methodology to validated v1.
+  method: group_disjoint_shuffle
+  group_column: group_id
+  validation_fraction: 0.2
+  seed: 42
+  test_fraction: 0.0          # locked: never populated
+  link_source_rows: true
+  link_near_duplicates: true
+  near_duplicate_threshold: 0.85
+  n_folds: 3                  # group-aware k-fold for nested thresholds
+
+tracks:
+  task1:
+    target_name: paraphraser_type
+    class_names: ["human_produced_paraphrase", "llm_produced_paraphrase"]
+    positive_class: 1
+    source_tasks: [sentence-pair-task1, exhaustive-task1]
+    description: "Human-produced vs LLM-produced paraphrases (label column)."
+  task2:
+    target_name: clean_text_authorship
+    class_names: ["human_original", "ai_generated"]
+    positive_class: 1
+    source_tasks: [sentence-pair-task2, exhaustive-task2]
+    description: "Clean human originals vs AI-generated text (label column)."
+  task5:
+    target_name: deep_paraphrase_challenge
+    class_names: ["human_original", "deep_ai_paraphrase"]
+    positive_class: 1
+    source_tasks: [sentence-pair-task5, exhaustive-task5]
+    description: "Human originals vs deep AI paraphrases (label column; confounded)."
+  biscope_ai_only:
+    target_name: ai_paraphrase_status
+    class_names: ["ai_original", "ai_paraphrased"]
+    positive_class: 1
+    source_tasks: [BiScope]
+    text_type_map: {original: 0, paraphrased: 1}
+    human_control_filter: {label: "0", text_type: original}
+    description: "AI original vs AI paraphrased within BiScope label=1 rows only."
+
+model:
+  vocabulary:
+    min_count: 2
+    max_size: 20000
+  embedding_dim: 32
+  bert_dim: 128
+  hidden_dim: 64
+  layers: 2
+  dropout: 0.2
+  gat_heads: 2
+  rgcn_bases: 8
+  residual: true
+  layer_norm: true
+  pos_embedding_dim: 8
+  rel_embedding_dim: 8
+  bucket_count: 16            # learned positional bucket embedding
+  numeric_features: [is_stopword, is_punctuation, position_norm, degree_norm,
+                     edge_weight_mean, edge_distance_mean]
+  default_architecture: gcn
+  default_pooling: mean
+
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  warmup_ratio: 0.05
+  schedule: cosine
+  batch_size: 32
+  epochs: 30
+  early_stopping_patience: 5
+  min_delta: 0.0001
+  max_grad_norm: 5.0
+  pos_weight: balanced
+  loss_type: bce
+  focal_gamma: 2.0
+  label_smoothing: 0.0
+  threshold: 0.5
+
+v2_graph:
+  # Each modification is evaluated independently against the same 'base' graph.
+  semantic_threshold: 0.72
+  semantic_max_edges: 64
+  position_window: 2
+  long_distance_min: 5
+  relation_kinds: [cooccurrence, dependency, reverse_dependency,
+                   long_distance, semantic, position, self_loop]
+
+output:
+  root: reports/gnn_v2/generated
+  checkpoints: mvgr-ai-gnn-v2/checkpoints
+  predictions: reports/gnn_v2/generated/predictions
+  logs: reports/gnn_v2/generated/logs
+  figures: reports/gnn_v2/generated/figures
+  metrics: reports/gnn_v2/generated/metrics
+  manifests: reports/gnn_v2/generated/manifests
+  reports: reports/gnn_v2

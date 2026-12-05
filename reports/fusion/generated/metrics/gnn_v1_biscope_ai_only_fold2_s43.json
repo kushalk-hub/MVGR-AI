@@ -1,0 +1,37 @@
+{
+  "n_predict": 692,
+  "n_train": 1383,
+  "prepared": {
+    "lexical": {
+      "graphs_built": 2593,
+      "vocabulary_sha256": "7b30e96e2582fbe3e9cbfec0fec842b05ef2c6eaf0177054fcbd7ec95eaa59e6",
+      "vocabulary_size": 13955
+    },
+    "syntactic": {
+      "graphs_built": 2593,
+      "vocabulary_sha256": "c29d1ed6973e970307862e449574a3d00119a91869e7d75760f3dea0fad338a3",
+      "vocabulary_size": 14871
+    }
+  },
+  "seed": 43,
+  "split": "fold2",
+  "track": "biscope_ai_only",
+  "views": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 9,
+      "finalist_run_id": "full_embbert_biscope_ai_only_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_biscope_ai_only_fold2_s43.jsonl",
+      "training_seconds": 43.423,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "sage",
+      "best_epoch": 7,
+      "finalist_run_id": "full_embbert_biscope_ai_only_syntactic_sage_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_biscope_ai_only_fold2_s43.jsonl",
+      "training_seconds": 25.877,
+      "variant": "full_embbert"
+    }
+  }
+}

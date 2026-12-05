@@ -1,0 +1,376 @@
+{
+  "clean_legacy_only_rows": 6853,
+  "clean_track_counts": {
+    "biscope_ai_only": {
+      "label_counts": {
+        "1": 5343
+      },
+      "rows": 5343,
+      "text_type_counts": {
+        "original": 2620,
+        "paraphrased": 2723
+      }
+    },
+    "task1": {
+      "label_counts": {
+        "0": 222,
+        "1": 215
+      },
+      "rows": 437,
+      "text_type_counts": {
+        "paraphrased": 437
+      }
+    },
+    "task2": {
+      "label_counts": {
+        "0": 31,
+        "1": 224
+      },
+      "rows": 255,
+      "text_type_counts": {
+        "unknown": 255
+      }
+    },
+    "task5": {
+      "label_counts": {
+        "1": 215
+      },
+      "rows": 215,
+      "text_type_counts": {
+        "deep_paraphrased": 215
+      }
+    }
+  },
+  "exact_group_overlap_rows": 9,
+  "exact_source_row_overlap_rows": 1237,
+  "exact_text_overlap_rows": 1,
+  "legacy_csv_sha256": "e7313bdf56b29b0e3829bd6d7818c1f0b7dc1ed952a4c447391ebf06035bfb66",
+  "legacy_ids_in_10000": 566,
+  "legacy_only_by_label": {
+    "0": 1065,
+    "1": 7046
+  },
+  "legacy_only_by_source_task": {
+    "BiScope": 6802,
+    "sentence-pair-task1": 642,
+    "sentence-pair-task2": 380,
+    "sentence-pair-task5": 287
+  },
+  "legacy_only_by_split": {
+    "test": 8111
+  },
+  "legacy_only_missing_columns": [
+    "graph_category"
+  ],
+  "legacy_only_rows": 8111,
+  "legacy_rows": 8637,
+  "near_duplicate_hits_sample": [
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_4765_0"
+      ],
+      "sample_id": "BiScope_train_3945_0",
+      "top_similarity": 0.9254032830195649
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_4613_0"
+      ],
+      "sample_id": "BiScope_train_3957_0",
+      "top_similarity": 0.9369298862120936
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_4829_0"
+      ],
+      "sample_id": "BiScope_train_4010_0",
+      "top_similarity": 0.9169687475913156
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_4713_0"
+      ],
+      "sample_id": "BiScope_train_4057_0",
+      "top_similarity": 0.9098547616122918
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_5348_0"
+      ],
+      "sample_id": "BiScope_train_4529_0",
+      "top_similarity": 0.8854456270205541
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_5381_0"
+      ],
+      "sample_id": "BiScope_train_4562_0",
+      "top_similarity": 0.9530789195877978
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_4089_0"
+      ],
+      "sample_id": "BiScope_train_4908_0",
+      "top_similarity": 0.8569170706002219
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_15062_0"
+      ],
+      "sample_id": "BiScope_train_10222_0",
+      "top_similarity": 0.9291958360759563
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_16002_0"
+      ],
+      "sample_id": "BiScope_train_11234_0",
+      "top_similarity": 0.8728367122378863
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_16076_0"
+      ],
+      "sample_id": "BiScope_train_11314_0",
+      "top_similarity": 0.9017201906417874
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_9824_0"
+      ],
+      "sample_id": "BiScope_train_14664_0",
+      "top_similarity": 0.8726551652944774
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_24478_0"
+      ],
+      "sample_id": "BiScope_train_19581_0",
+      "top_similarity": 0.910946720012196
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_25776_0"
+      ],
+      "sample_id": "BiScope_train_20879_0",
+      "top_similarity": 0.9306220552888077
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_25850_0"
+      ],
+      "sample_id": "BiScope_train_20953_0",
+      "top_similarity": 0.9135494722397425
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_25912_0"
+      ],
+      "sample_id": "BiScope_train_21015_0",
+      "top_similarity": 0.938599462636188
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_20440_0"
+      ],
+      "sample_id": "BiScope_train_25337_0",
+      "top_similarity": 0.9550423906404867
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_21081_0"
+      ],
+      "sample_id": "BiScope_train_25978_0",
+      "top_similarity": 0.9191181077576273
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_33346_0",
+        "BiScope_train_33296_0"
+      ],
+      "sample_id": "BiScope_train_33098_0",
+      "top_similarity": 1.0
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_33134_0"
+      ],
+      "sample_id": "BiScope_train_33826_0",
+      "top_similarity": 1.0
+    },
+    {
+      "_track": "biscope_ai_only",
+      "matched_used_ids": [
+        "BiScope_train_31792_0"
+      ],
+      "sample_id": "BiScope_train_41532_0",
+      "top_similarity": 0.8746438422741967
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task2_train_1433_1"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_1433_1",
+      "top_similarity": 0.9461681790002074
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task5_train_2212_0"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_2212_1",
+      "top_similarity": 0.9369943997473067
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task1_train_2649_1"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_2649_0",
+      "top_similarity": 0.9002633536205158
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task2_train_2991_1"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_2991_1",
+      "top_similarity": 1.0
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task2_train_7531_0"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_7531_0",
+      "top_similarity": 0.9494063768658478
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task1_train_8568_0"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_7608_1",
+      "top_similarity": 0.9999999999999996
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_exhaustive-task2_train_16818_0"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_8909_0",
+      "top_similarity": 0.8818410575931297
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task2_train_11774_1"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_11774_1",
+      "top_similarity": 0.8685459693860648
+    },
+    {
+      "_track": "task1",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task2_train_15623_1"
+      ],
+      "sample_id": "PADBen_sentence-pair-task1_train_15623_1",
+      "top_similarity": 0.912573170758401
+    },
+    {
+      "_track": "task2",
+      "matched_used_ids": [
+        "PADBen_sentence-pair-task1_train_4742_0"
+      ],
+      "sample_id": "PADBen_sentence-pair-task2_train_4742_0",
+      "top_similarity": 0.9488232185598253
+    }
+  ],
+  "near_duplicate_hits_total": 30,
+  "track_eligible_counts": {
+    "biscope_ai_only": {
+      "exact_text_overlap": 0,
+      "group_overlap": 0,
+      "label_counts": {
+        "1": 6108
+      },
+      "rows": 6108,
+      "source_row_overlap": 749,
+      "source_task_counts": {
+        "BiScope": 6108
+      },
+      "text_type_counts": {
+        "original": 3037,
+        "paraphrased": 3071
+      }
+    },
+    "task1": {
+      "exact_text_overlap": 1,
+      "group_overlap": 7,
+      "label_counts": {
+        "0": 328,
+        "1": 314
+      },
+      "rows": 642,
+      "source_row_overlap": 203,
+      "source_task_counts": {
+        "sentence-pair-task1": 642
+      },
+      "text_type_counts": {
+        "paraphrased": 642
+      }
+    },
+    "task2": {
+      "exact_text_overlap": 0,
+      "group_overlap": 2,
+      "label_counts": {
+        "0": 43,
+        "1": 337
+      },
+      "rows": 380,
+      "source_row_overlap": 125,
+      "source_task_counts": {
+        "sentence-pair-task2": 380
+      },
+      "text_type_counts": {
+        "unknown": 380
+      }
+    },
+    "task5": {
+      "exact_text_overlap": 0,
+      "group_overlap": 0,
+      "label_counts": {
+        "1": 287
+      },
+      "rows": 287,
+      "source_row_overlap": 72,
+      "source_task_counts": {
+        "sentence-pair-task5": 287
+      },
+      "text_type_counts": {
+        "deep_paraphrased": 287
+      }
+    }
+  }
+}

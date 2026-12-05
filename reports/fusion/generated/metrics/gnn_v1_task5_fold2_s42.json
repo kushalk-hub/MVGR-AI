@@ -1,0 +1,37 @@
+{
+  "n_predict": 952,
+  "n_train": 1874,
+  "prepared": {
+    "lexical": {
+      "graphs_built": 3529,
+      "vocabulary_sha256": "92fb87b282f79e37cf581027af69eaeda19751aa3ce7d6e7decb57e15e3979d6",
+      "vocabulary_size": 3697
+    },
+    "syntactic": {
+      "graphs_built": 3529,
+      "vocabulary_sha256": "7526c86fd53b5439a4aa9335af385b2e0ec698e0d2b39b6d80660bac5cb1542c",
+      "vocabulary_size": 3963
+    }
+  },
+  "seed": 42,
+  "split": "fold2",
+  "track": "task5",
+  "views": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 6,
+      "finalist_run_id": "full_embbert_task5_lexical_gcn_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_lexical_task5_fold2_s42.jsonl",
+      "training_seconds": 8.705,
+      "variant": "full_embbert"
+    },
+    "syntactic": {
+      "architecture": "gat",
+      "best_epoch": 28,
+      "finalist_run_id": "full_focal_task5_syntactic_gat_s42",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v1_syntactic_task5_fold2_s42.jsonl",
+      "training_seconds": 28.607,
+      "variant": "full_focal"
+    }
+  }
+}

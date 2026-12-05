@@ -1,0 +1,37 @@
+{
+  "graph_preparation": {
+    "task5|lexical|base": {
+      "mean_edges": 138.66,
+      "mean_nodes": 16.48,
+      "n_graphs": 3529
+    },
+    "task5|syntactic|base": {
+      "mean_edges": 17.5,
+      "mean_nodes": 18.65,
+      "n_graphs": 3529
+    }
+  },
+  "n_predict": 952,
+  "n_train": 1874,
+  "seed": 42,
+  "split": "fold2",
+  "track": "task5",
+  "views": {
+    "lexical": {
+      "architecture": "gcn",
+      "best_epoch": 2,
+      "finalist_run_id": "GNN09_TASK5_LEXICAL_S42",
+      "pooling": "attn",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v2_lexical_task5_fold2_s42.jsonl",
+      "training_seconds": 6.945
+    },
+    "syntactic": {
+      "architecture": "gcn",
+      "best_epoch": 22,
+      "finalist_run_id": "GNN09_TASK5_SYNTACTIC_S42",
+      "pooling": "attn",
+      "prediction_file": "C:\\Users\\kusha\\OneDrive\\Documents\\MVGR-AI\\reports\\fusion\\generated\\predictions\\gnn_v2_syntactic_task5_fold2_s42.jsonl",
+      "training_seconds": 23.654
+    }
+  }
+}

@@ -1,0 +1,125 @@
+# MVGR-AI CPU-only GNN branch configuration.
+# This file is the single source of truth for the graph_model package and the
+# scripts/train_gnn.py orchestrator. It is separate from the deterministic and
+# legacy graph_engine configs; nothing here modifies those pipelines.
+
+schema_version: "1.0.0"
+
+dataset:
+  path: 10000.csv
+  text_column: text
+  id_column: sample_id
+  sha256: "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9"
+
+execution:
+  device: cpu                 # enforced; CUDA is never requested
+  seeds: [42]
+  deterministic: true
+  num_threads: 4              # CPU torch intra-op threads; configurable
+  num_workers: 0              # DataLoader workers (0 = main process, CPU-stable)
+
+# Graph construction reuses configs/graph_config.yaml (graph_spec_version 1.0.0).
+graph:
+  graph_config_path: configs/graph_config.yaml
+  views: [lexical, syntactic]
+  output_root: data/derived/gnn/graphs
+  pt_root: data/derived/gnn/pt
+  build_report: reports/gnn/generated/graph_build_report.json
+  # spaCy syntactic parsing is the only expensive build step.
+  spacy_model: en_core_web_sm
+  batch_report_every: 1000
+
+# Family-disjoint split generation (no approved manifest covers all four tracks).
+split:
+  method: group_disjoint_shuffle
+  group_column: group_id
+  validation_fraction: 0.2
+  seed: 42
+  test_fraction: 0.0          # test is locked / unauthorized in this stage
+  # Leakage-safe grouping (opt-in for reproducibility of the original results).
+  # Enabling these joins paired source rows and near-identical texts so an
+  # original and its paraphrase cannot land on opposite sides of the split.
+  link_source_rows: false
+  link_near_duplicates: false
+  near_duplicate_threshold: 0.85
+
+tracks:
+  task1:
+    target_name: paraphraser_type
+    class_names: ["human_produced_paraphrase", "llm_produced_paraphrase"]
+    positive_class: 1
+    source_tasks: [sentence-pair-task1, exhaustive-task1]
+    description: "Human-produced vs LLM-produced paraphrases (label column)."
+  task2:
+    target_name: clean_text_authorship
+    class_names: ["human_original", "ai_generated"]
+    positive_class: 1
+    source_tasks: [sentence-pair-task2, exhaustive-task2]
+    description: "Clean human originals vs AI-generated text (label column)."
+  task5:
+    target_name: deep_paraphrase_challenge
+    class_names: ["human_original", "deep_ai_paraphrase"]
+    positive_class: 1
+    source_tasks: [sentence-pair-task5, exhaustive-task5]
+    description: "Human originals vs deep AI paraphrases (label column; confounded)."
+  biscope_ai_only:
+    target_name: ai_paraphrase_status
+    class_names: ["ai_original", "ai_paraphrased"]
+    positive_class: 1
+    source_tasks: [BiScope]
+    text_type_map: {original: 0, paraphrased: 1}
+    human_control_filter: {label: "0", text_type: original}
+    description: "AI original vs AI paraphrased within BiScope label=1 rows only."
+
+model:
+  architectures: [gcn, sage, gat]
+  embedding_dim: 32
+  hidden_dim: 64
+  layers: 2
+  dropout: 0.2
+  pooling: mean
+  embedding_source: learned       # learned | bert_tiny (frozen, cached WordPiece means)
+  use_edge_rel: false             # dependency-label embedding aggregated at head tokens
+  numeric_features: [is_stopword, is_punctuation, position_norm, degree_norm]
+  gat_heads: 2
+  use_edge_attr: false        # GAT edge_dim path available; baselines document limitation
+  # Tier 1 variants are selected at runtime by scripts/train_gnn.py flags:
+  #   --pooling {mean,mean_max,attn}  --use-edge-attr
+  #   --feature-mode {base,aug}       --variant <unique-run-id-suffix>
+  # Augmented bundles: --stage prepare --feature-mode aug --variant aug
+  vocabulary:
+    min_count: 2
+    max_size: 20000
+
+training:
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0
+  batch_size: 32
+  epochs: 30
+  early_stopping_patience: 5
+  min_delta: 0.0001
+  pos_weight: balanced         # computed from training labels only
+  threshold: 0.5               # fixed; checkpoint/threshold selected on validation only
+  max_grad_norm: 5.0
+  loss_type: bce               # bce | focal
+  focal_gamma: 2.0
+  label_smoothing: 0.0
+
+pilot:
+  train_size: 256
+  val_size: 128
+  epochs: 2
+  architectures: [gcn]
+  views: [lexical, syntactic]
+  tracks: [task1]
+
+output:
+  root: reports/gnn/generated
+  checkpoints: reports/gnn/generated/checkpoints
+  predictions: reports/gnn/generated/predictions
+  logs: reports/gnn/generated/logs
+  figures: reports/gnn/generated/figures
+  metrics: reports/gnn/generated/metrics
+  manifests: reports/gnn/generated/manifests
+  final_report: reports/gnn/01_gnn_implementation_report.md

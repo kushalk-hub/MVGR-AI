@@ -1,0 +1,467 @@
+{
+  "checkpoint_count": 32,
+  "checkpoints": [
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_biscope_ai_only_lexical_outer_s42.pt",
+      "sha256": "f26acdee3036b3f1ee7e26423120ff0b9b79093147690fbfa326592d8c680673",
+      "size_bytes": 8809940
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_biscope_ai_only_lexical_outer_s43.pt",
+      "sha256": "89f6bdaf7011142b3d5eb13ee8458921fbfcb36826b8a2f869d494586fc565d7",
+      "size_bytes": 8809940
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_biscope_ai_only_syntactic_outer_s42.pt",
+      "sha256": "9d34eb0023ac942ab1c6fbe2dc6775750266defed7caf79affa8b7e7c4e34714",
+      "size_bytes": 9379894
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_biscope_ai_only_syntactic_outer_s43.pt",
+      "sha256": "1a3389924d1935fa323af7b52aac42a801ddbc9ee04677847d1d9a4f48664bb5",
+      "size_bytes": 9379894
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task1_lexical_outer_s42.pt",
+      "sha256": "601094f3aa70c291941789fb755186fc928b987893d3f1b338e3ebcfd9c1c815",
+      "size_bytes": 1799958
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task1_lexical_outer_s43.pt",
+      "sha256": "5dd2355c299c749afc5d298ca14eefb9e0dd26222282b43f8f7840fa09013c51",
+      "size_bytes": 1799958
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task1_syntactic_outer_s42.pt",
+      "sha256": "85cb4400b582d7ed1be9ad2a3ee414bb27d5ba801492d9ecd4c15ac38d23626f",
+      "size_bytes": 1939080
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task1_syntactic_outer_s43.pt",
+      "sha256": "c3a0d020b3ff82aaafee986ccff3297f97525faa4b5a1f74e7c1bd1abe12dbea",
+      "size_bytes": 1939080
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task2_lexical_outer_s42.pt",
+      "sha256": "b2a26f950d0bf1835540208e56df53576a49afca93d2ee0d762f656f135b4502",
+      "size_bytes": 1722134
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task2_lexical_outer_s43.pt",
+      "sha256": "84efd8833ae3efc890f3c6cd044bfb3403e6fe8b7367cf73eb8e1f6e6233d4b6",
+      "size_bytes": 1722134
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task2_syntactic_outer_s42.pt",
+      "sha256": "85b1347ec6f4a7a1f1742d83778dfcf159884947b795d42f2985782d7b011ec2",
+      "size_bytes": 1788032
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task2_syntactic_outer_s43.pt",
+      "sha256": "142178d2241d43602de8b06e860bb4238e866b4536489664ff69054c5bff51fc",
+      "size_bytes": 1788032
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task5_lexical_outer_s42.pt",
+      "sha256": "e244ff9ce4eb482d56c2299f96f779057ec8204e8654b2f7012679c0f3b0857f",
+      "size_bytes": 2903902
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task5_lexical_outer_s43.pt",
+      "sha256": "653a3eeb5cb039e852e1096f9674339ffe6b10cc5403971968b015f077181e86",
+      "size_bytes": 2903902
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task5_syntactic_outer_s42.pt",
+      "sha256": "6037bf6599998f5f5748de4de3712cde4e4c5e42383d20eaf7543659db0b90df",
+      "size_bytes": 2421867
+    },
+    {
+      "path": "reports/fusion/generated/v1/outer/checkpoints/fusion_v1_task5_syntactic_outer_s43.pt",
+      "sha256": "5972b9afcb91de76d963eec57481bda64a42a9b40ecce1523ba041cbaee4ef46",
+      "size_bytes": 2421867
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_biscope_ai_only_lexical_outer_s42.pt",
+      "sha256": "4cf6cbe25bf534d7aa0ea8eeb415a5154048b578d51b8630c80f0747714802b2",
+      "size_bytes": 8666204
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_biscope_ai_only_lexical_outer_s43.pt",
+      "sha256": "ae1dc8c9d79fd2b42390305a9a9ed5a2f099c31fbcfb09c0a2d0cba9bbe0b2c6",
+      "size_bytes": 8666204
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_biscope_ai_only_syntactic_outer_s42.pt",
+      "sha256": "3d5e94cee1675df3728714cd915abaaadd6087ca970e1c80827f71a0870f19b3",
+      "size_bytes": 9126122
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_biscope_ai_only_syntactic_outer_s43.pt",
+      "sha256": "60ac8707d8649ab895ada02e8520d32a86f1b6d6f6a9dcacadcfd3ec4cba94aa",
+      "size_bytes": 9126122
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task1_lexical_outer_s42.pt",
+      "sha256": "b4a26215cd73dd044b065c27a173ef28700d5213f172882b71d13086445c66c1",
+      "size_bytes": 1555350
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task1_lexical_outer_s43.pt",
+      "sha256": "d54a8dfee74777be5ed74c88443a875f0f1c81c252afd6c4aaf8e2e4bedf82c4",
+      "size_bytes": 1555350
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task1_syntactic_outer_s42.pt",
+      "sha256": "064d5f4d804eb297c739f726fc8c1e897c27541dbbe708839d9d1cadc2cf94bf",
+      "size_bytes": 1685540
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task1_syntactic_outer_s43.pt",
+      "sha256": "574b99b4fde868f09d0f7707982cde9850b3ccd856da33f5eb52440863f1d612",
+      "size_bytes": 1685540
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task2_lexical_outer_s42.pt",
+      "sha256": "719c9b3ff50d297ff246836155eb379d97a222b91b76512aaa31fc03d18af8c1",
+      "size_bytes": 1477526
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task2_lexical_outer_s43.pt",
+      "sha256": "723d32bc53675971623ce1ce671cc58561835100ef574176d9e53812ffaa41c9",
+      "size_bytes": 1477526
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task2_syntactic_outer_s42.pt",
+      "sha256": "bdf49e5b70fc0cf5eeff87da0bad59f8a5b9622138c4b69af959ddee70907509",
+      "size_bytes": 1635364
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task2_syntactic_outer_s43.pt",
+      "sha256": "3ee930fc08b60312a86ff3facf733fe368b98e242b57554c6dd0594b72fa5618",
+      "size_bytes": 1635364
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task5_lexical_outer_s42.pt",
+      "sha256": "b62b4124b358d5a11a6b36a87e5f2c16c1312e94a042f08212439583a395e5dd",
+      "size_bytes": 2760086
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task5_lexical_outer_s43.pt",
+      "sha256": "149a73c447e5b49a0c8392c663c3a83088e31ff31184d626e46083bacf199696",
+      "size_bytes": 2760086
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task5_syntactic_outer_s42.pt",
+      "sha256": "9dbf1575ce93ea8aad03b2f90fe61b56a626ec8b0d950a0f8c152a1834501821",
+      "size_bytes": 2921508
+    },
+    {
+      "path": "reports/fusion/generated/v2/outer/checkpoints/fusion_v2_task5_syntactic_outer_s43.pt",
+      "sha256": "787742456e347f5fcfd235393a654664b5e3b9afa0e099691b958dcdd4296ad8",
+      "size_bytes": 2921508
+    }
+  ],
+  "dataset": {
+    "columns": [
+      "sample_id",
+      "text",
+      "label",
+      "source_dataset",
+      "source_task",
+      "text_type",
+      "paraphrase_status",
+      "domain",
+      "ai_model",
+      "padben_split",
+      "split",
+      "group_id",
+      "source_row_id",
+      "graph_category"
+    ],
+    "label_counts": {
+      "0": 2148,
+      "1": 7852
+    },
+    "path": "10000.csv",
+    "rows": 10000,
+    "sha256": "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9",
+    "source_task_counts": {
+      "BiScope": 2843,
+      "exhaustive-task1": 460,
+      "exhaustive-task2": 270,
+      "exhaustive-task5": 768,
+      "sentence-pair-task1": 1528,
+      "sentence-pair-task2": 1370,
+      "sentence-pair-task5": 2761
+    },
+    "split_counts": {
+      "test": 566,
+      "train": 8569,
+      "validation": 865
+    },
+    "unique_sample_ids": 10000
+  },
+  "final_fusion": {
+    "biscope_ai_only": {
+      "candidate": "deterministic+gnn_v1+gnn_v2",
+      "families": null,
+      "rule": "weighted",
+      "seed_42_row": {
+        "fit": {
+          "stack_coef": [
+            [
+              2.210601510205423,
+              2.896968726475022,
+              1.5892659104529396
+            ]
+          ],
+          "stack_intercept": -3.192969707730983,
+          "weights": [
+            0.3,
+            0.55,
+            0.15
+          ]
+        },
+        "fit_families": [
+          "deterministic",
+          "gnn_v1",
+          "gnn_v2"
+        ],
+        "threshold": 0.5,
+        "validation_metrics": {
+          "accuracy": 0.8262548262548263,
+          "balanced_accuracy": 0.8280855765067705,
+          "f1_macro": 0.8262133750838738,
+          "roc_auc": 0.9027485406309251
+        }
+      }
+    },
+    "task1": {
+      "candidate": "deterministic+gnn_v2",
+      "families": null,
+      "rule": "weighted",
+      "seed_42_row": {
+        "fit": {
+          "stack_coef": [
+            [
+              6.339706665834263,
+              0.8336361482979424
+            ]
+          ],
+          "stack_intercept": -3.7838093232227523,
+          "weights": [
+            0.75,
+            0.25
+          ]
+        },
+        "fit_families": [
+          "deterministic",
+          "gnn_v2"
+        ],
+        "threshold": 0.5,
+        "validation_metrics": {
+          "accuracy": 0.9620253164556962,
+          "balanced_accuracy": 0.9620827564990002,
+          "f1_macro": 0.9620097332025315,
+          "roc_auc": 0.9822591396195457
+        }
+      }
+    },
+    "task2": {
+      "candidate": "deterministic+gnn_v1+gnn_v2",
+      "families": null,
+      "rule": "weighted",
+      "seed_42_row": {
+        "fit": {
+          "stack_coef": [
+            [
+              5.38765034506755,
+              1.2759391189951892,
+              1.699288383523383
+            ]
+          ],
+          "stack_intercept": -4.19806182729568,
+          "weights": [
+            0.5,
+            0.25,
+            0.25
+          ]
+        },
+        "fit_families": [
+          "deterministic",
+          "gnn_v1",
+          "gnn_v2"
+        ],
+        "threshold": 0.5,
+        "validation_metrics": {
+          "accuracy": 0.9298780487804879,
+          "balanced_accuracy": 0.9275184275184275,
+          "f1_macro": 0.9285328584014627,
+          "roc_auc": 0.9602343602343602
+        }
+      }
+    },
+    "task5": {
+      "candidate": "deterministic+gnn_v1",
+      "families": null,
+      "rule": "stack",
+      "seed_42_row": {
+        "fit": {
+          "stack_coef": [
+            [
+              7.36564189298425,
+              2.62483983419649
+            ]
+          ],
+          "stack_intercept": -4.75778679821465,
+          "weights": [
+            0.65,
+            0.35
+          ]
+        },
+        "fit_families": [
+          "deterministic",
+          "gnn_v1"
+        ],
+        "threshold": 0.85,
+        "validation_metrics": {
+          "accuracy": 0.9829302987197724,
+          "balanced_accuracy": 0.8823563484708064,
+          "f1_macro": 0.9121689155422289,
+          "roc_auc": 0.9904618473895582
+        }
+      }
+    }
+  },
+  "fusion_splits": {
+    "dataset_sha256": "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9",
+    "integrity": {
+      "biscope_ai_only": {
+        "cohort_size": 2593,
+        "inner_train_val_overlap": 0,
+        "inner_val_overlaps_outer_val": 0,
+        "inner_val_union_equals_train": true,
+        "test": 0,
+        "train": 2075,
+        "train_val_overlap": 0,
+        "validation": 518
+      },
+      "task1": {
+        "cohort_size": 1988,
+        "inner_train_val_overlap": 0,
+        "inner_val_overlaps_outer_val": 0,
+        "inner_val_union_equals_train": true,
+        "test": 0,
+        "train": 1593,
+        "train_val_overlap": 0,
+        "validation": 395
+      },
+      "task2": {
+        "cohort_size": 1640,
+        "inner_train_val_overlap": 0,
+        "inner_val_overlaps_outer_val": 0,
+        "inner_val_union_equals_train": true,
+        "test": 0,
+        "train": 1312,
+        "train_val_overlap": 0,
+        "validation": 328
+      },
+      "task5": {
+        "cohort_size": 3529,
+        "inner_train_val_overlap": 0,
+        "inner_val_overlaps_outer_val": 0,
+        "inner_val_union_equals_train": true,
+        "test": 0,
+        "train": 2826,
+        "train_val_overlap": 0,
+        "validation": 703
+      }
+    },
+    "near_duplicate_hits_sample": [
+      {
+        "highest_similarity": 0.9128016207372185,
+        "matched_used_ids": [
+          "BiScope_train_4487_0"
+        ],
+        "sample_id": "BiScope_train_3995_0",
+        "source_task": "BiScope"
+      }
+    ],
+    "near_duplicate_hits_total": 1,
+    "unused_by_label": {
+      "0": 250
+    },
+    "unused_by_source_task": {
+      "BiScope": 250
+    },
+    "unused_by_split": {
+      "test": 40,
+      "train": 175,
+      "validation": 35
+    },
+    "unused_by_text_type": {
+      "original": 250
+    },
+    "unused_exact_group_overlap": 0,
+    "unused_exact_source_row_overlap": 39,
+    "unused_exact_text_overlap": 0,
+    "unused_ids_count": 250,
+    "unused_in_finalized_tracks": 250,
+    "unused_in_finalized_tracks_by_source_task": {
+      "BiScope": 250
+    },
+    "used_ids_count": 9750,
+    "used_ids_in_dataset": 9750
+  },
+  "legacy_test_csv": {
+    "columns": [
+      "sample_id",
+      "text",
+      "label",
+      "source_dataset",
+      "source_task",
+      "text_type",
+      "paraphrase_status",
+      "domain",
+      "ai_model",
+      "padben_split",
+      "split",
+      "group_id",
+      "source_row_id"
+    ],
+    "path": "datasets/processed/mvgr_ai_test.csv",
+    "rows": 8637,
+    "sample_ids_in_10000": 566,
+    "sample_ids_unused_by_final_system": 8111,
+    "sample_ids_used_by_final_system": 526,
+    "sha256": "e7313bdf56b29b0e3829bd6d7818c1f0b7dc1ed952a4c447391ebf06035bfb66",
+    "source_task_counts": {
+      "BiScope": 7188,
+      "sentence-pair-task1": 685,
+      "sentence-pair-task2": 403,
+      "sentence-pair-task5": 361
+    },
+    "split_counts": {
+      "test": 8637
+    }
+  },
+  "protected_hashes": {
+    "10000.csv": "736a7ea9da1835199a640f68788596185e00931f9496b9d3c7b39eac94257ad9",
+    "configs/gnn_config.yaml": "7a56c9557b9e868941d07062a759863525d3ffa81d1b790a573e6ec128142bcd",
+    "data/processed/fingerprinting_10k/fused_multiview_features.csv": "054c684d85e57087617343d4cb27a7ce33bb1648d8ab9cd3b588858417b870c1",
+    "models/deterministic/best_model.pkl": "c5b835191faf88a5de3ca40c0543b11fe926609f2b4969f7acacf5757afcdf41",
+    "mvgr-ai-gnn-v2/configs/gnn_v2_config.yaml": "ad26f8b5d09c5740da299d62e3bebecbe8ee09558004572cc01c36ac80054b33",
+    "outputs/deterministic/tuning/xgboost_best_params.json": "5cb3ff950a1d518120ca53921240dba37c332a45e756a14ddbc0f506a81c5e7e"
+  },
+  "task5_mapping": {
+    "class_0": "human_original",
+    "class_1": "deep_ai_paraphrase",
+    "class_names": [
+      "human_original",
+      "deep_ai_paraphrase"
+    ],
+    "evidence": "configs/gnn_config.yaml tracks.task5.class_names and label column semantics",
+    "positive_class": 1
+  }
+}

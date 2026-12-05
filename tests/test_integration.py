@@ -91,7 +91,7 @@ def test_backend_app_exposes_the_documented_routes():
     pytest.importorskip("fastapi")
     from backend.main import app
 
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/health" in paths
     assert "/v1/analyze" in paths
     assert "/v1/contracts/versions" in paths
