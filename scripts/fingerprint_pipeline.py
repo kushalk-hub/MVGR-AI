@@ -59,7 +59,7 @@ from shared.contracts.validators import utc_now  # noqa: E402
 from shared.paths import load_config, resolve  # noqa: E402
 from shared.preprocessing.text import normalize_text, split_sentences, tokenize  # noqa: E402
 from watermark.topic import TopicWatermarkVerifier  # noqa: E402
-from watermark.unigram import UnigramWatermarkVerifier  # noqa: E402
+from watermark.unigram import MIN_TOKENS_FOR_TEST, UnigramWatermarkVerifier  # noqa: E402
 
 CONFIG_NAME = "fingerprint_config"
 
@@ -555,6 +555,16 @@ def run_watermark(config: dict[str, Any], frame: pd.DataFrame) -> tuple[pd.DataF
         "providers": [entry.get("id") for entry in cfg.get("providers", []) if isinstance(entry, dict)],
         "implemented_detectors": ["unigram_greenlist"],
         "unsupported_detectors": ["topic_conditioned"],
+        # Public scheme/threshold metadata only. The key itself is never logged,
+        # returned or persisted; downstream consumers only see that it is set.
+        "thresholds": {
+            "gamma": float(unigram.gamma),
+            "window": int(unigram.window),
+            "hash_seed": int(unigram.hash_seed),
+            "z_threshold": float(unigram.z_threshold),
+            "p_value_threshold": float(unigram.p_value_threshold),
+            "min_tokens": int(MIN_TOKENS_FOR_TEST),
+        },
         "samples": int(len(table)),
         "features": int(table.shape[1] - 1),
         "status_counts": {str(key_): int(value) for key_, value in status_counts.items()},

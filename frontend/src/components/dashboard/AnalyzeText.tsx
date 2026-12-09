@@ -1,49 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowLeftRight, BookOpen, Check, ChevronDown, Info, Network, PlayCircle, SlidersHorizontal, Sparkles, Target, Trash2, ArrowRight, AlertTriangle } from 'lucide-react'
-import { SAMPLES, compareTexts, type Result, type Row } from './heuristics'
-import { predictText, type PredictResponse, type TaskName } from '../../lib/api'
+import { SAMPLES, compareTexts, rowFromAnalysis, type Result, type Row } from './heuristics'
+import { createAnalysis, fetchHealth, fetchModels, type ApiHealthResponse, type TaskName } from '../../lib/api'
+import { TASK_CLASSES, TASKS } from '../../data/research'
+import GraphExplorer from './GraphExplorer'
+import FingerprintWatermark from './FingerprintWatermark'
 
 const card = 'rounded-[28px] border border-white/80 bg-white/70 shadow-[0_12px_36px_rgba(147,51,234,.10)] backdrop-blur-xl'
-const OPTS = [['source', 'Source Detection', 'AI-generated or Human-written'], ['para', 'Paraphrase Detection', 'Detects paraphrased or rewritten text'], ['graph', 'Graph Evidence', 'Uses multi-view graph representation']] as const
-const EXAMPLES = ['“An AI-generated paragraph example…”', '“A human-written paragraph example…”', '“A paraphrased paragraph example…”']
-const TASKS: [TaskName, string][] = [
-  ['task2', 'AI vs Human (original)'],
-  ['task1', 'Human vs LLM paraphrase'],
-  ['task5', 'Deep AI paraphrase'],
-  ['biscope_ai_only', 'AI vs AI paraphrase'],
-]
+const OPTS = [['source', 'Source Detection', 'Interpret only within the selected task classes'], ['para', 'Paraphrase Detection', 'Available only where the selected task distinguishes paraphrase classes'], ['graph', 'Graph Evidence', 'Shows configured graph views returned with the prediction']] as const
+const EXAMPLES = ['“AI-style formal transition example (demo input)…”', '“Colloquial narrative example (demo input)…”', '“Paraphrased prose example (demo input)…”']
 
 function Select({ icon, value, onChange, options, disabled }: { icon: React.ReactNode; value: string; onChange: (v: string) => void; options: [string, string][]; disabled?: boolean }) {
   return (
     <div className="relative"><span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-deep">{icon}</span>
       <select value={value} onChange={e => onChange(e.target.value)} disabled={disabled} className="w-full appearance-none rounded-2xl border border-lilac bg-white/90 py-3.5 pl-12 pr-10 text-[17px] font-semibold outline-none focus:border-purple disabled:opacity-70">{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" size={20} /></div>)
-}
-
-function toResult(out: PredictResponse): Result {
-  const probabilities = out.probabilities ?? {}
-  const positive = probabilities[out.positive_class]
-  return {
-    label: out.label ?? (out.status === 'ok' ? 'Unknown' : 'Model unavailable'),
-    score: positive == null ? 0 : Math.round(positive * 100),
-    views: Object.entries(probabilities).map(([name, value]) => [name.replace(/_/g, ' '), Math.round(value * 100)] as [string, number]),
-    hits: 0, burst: 0, hum: 0, links: 0, sentences: [], lens: [], edges: [],
-    model: {
-      task: out.task,
-      status: out.status,
-      label: out.label,
-      probabilities: out.probabilities,
-      positiveClass: out.positive_class,
-      threshold: out.fusion?.threshold ?? null,
-      reason: out.reason,
-      missing: out.missing_artifacts,
-      timingMs: out.timing_ms,
-      candidate: out.fusion?.candidate ?? null,
-      probability: out.probability ?? null,
-      familyProbabilities: out.family_probabilities ?? null,
-      architecture: out.architecture ?? out.fusion?.candidate ?? null,
-    },
-  }
 }
 
 function ModelResult({ row }: { row: Row }) {
@@ -56,18 +27,24 @@ function ModelResult({ row }: { row: Row }) {
   return (
     <div className={`${card} p-6`}>
       <h3 className="mb-2 text-xl font-bold">Result</h3>
-      <p className={`text-3xl font-extrabold ${m.status === 'ok' ? '' : 'text-[#d4234f]'}`}>{m.status === 'ok' ? m.label : 'Model unavailable'}</p>
+      <p className={`text-3xl font-extrabold ${m.status === 'ok' ? '' : 'text-[#d4234f]'}`}>{m.status === 'ok' ? m.label : m.status === 'insufficient_evidence' ? 'Insufficient Evidence' : 'Model unavailable'}</p>
       <p className="mt-1 text-slate-500">Task: {m.task}{architecture ? ` · Architecture: ${architecture}` : ''}{m.candidate ? ` · Fusion: ${m.candidate}` : ''}{m.timingMs != null ? ` · ${m.timingMs.toFixed(1)} ms` : ''}</p>
       {fused != null && <p className="mt-2 text-[17px]"><span className="font-semibold">Fused probability: </span><b>{(fused * 100).toFixed(2)}%</b></p>}
       {families.length > 0 && <div className="mt-4 space-y-3">
         <p className="text-sm font-bold text-slate-600">Family probabilities</p>
         {families.map(([name, value]) => <div key={name} className="text-[15px]"><div className="flex justify-between gap-3"><span className="capitalize">{name.replace(/_/g, ' ')}</span><b>{(value * 100).toFixed(1)}%</b></div><div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-lilac"><div className="h-full rounded-full bg-gradient-to-r from-purple to-violet" style={{ width: `${Math.max(0, Math.min(100, value * 100))}%` }} /></div></div>)}
       </div>}
+      {m.classes.length > 0 && <p className="mt-4 text-sm text-slate-600">This task supports: <b>{m.classes.join(' · ')}</b></p>}
+      {m.task === 'biscope_ai_only' && <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">BiScope classifies AI-original vs AI-paraphrased text. It has no human-text class and cannot identify human-written text.</p>}
       {probabilities.length > 0 && <div className="mt-4 space-y-3">
         {probabilities.map(([name, value]) => <div key={name} className="text-[15px]"><div className="flex justify-between gap-3"><span className="capitalize">{name.replace(/_/g, ' ')}</span><b>{(value * 100).toFixed(1)}%</b></div><div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-lilac"><div className="h-full rounded-full bg-gradient-to-r from-purple to-violet" style={{ width: `${Math.max(0, Math.min(100, value * 100))}%` }} /></div></div>)}
         {m.threshold != null && <p className="text-sm text-slate-500">Decision threshold: {m.threshold}</p>}
       </div>}
-      {m.status !== 'ok' && <>
+      {m.status === 'insufficient_evidence' && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+        <p className="font-bold">This text is too short for a reliable Task 2 classification.</p>
+        <p className="mt-1 text-sm">No human or AI label was assigned. This text has {m.wordCount ?? 'an unknown number of'} words; at least {m.minimumSupportedWords ?? 16} are required by the experimental policy.</p>
+      </div>}
+      {m.status !== 'ok' && m.status !== 'insufficient_evidence' && <>
         <p className="mt-4 text-sm text-slate-600">{m.reason}</p>
         {m.missing.length > 0 && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-4">
           <p className="flex items-center gap-2 font-bold text-amber-800"><AlertTriangle size={20} />Missing or incompatible artifacts</p>
@@ -83,22 +60,53 @@ export default function AnalyzeText({ onAdd, count }: { onAdd: (r: Row) => void;
   const [tab, setTab] = useState<'single' | 'compare'>('single')
   const [text, setText] = useState(''), [a, setA] = useState(''), [b, setB] = useState('')
   const [model] = useState('multi'), [focus, setFocus] = useState<TaskName>('task2')
+  const [taskClasses, setTaskClasses] = useState(TASK_CLASSES)
   const [opts, setOpts] = useState({ source: true, para: true, graph: true })
   const [res, setRes] = useState<Result | null>(null), [err, setErr] = useState(''), [sim, setSim] = useState<number | null>(null), [busy, setBusy] = useState(false)
+  const [health, setHealth] = useState<{ state: 'checking' | 'connected' | 'degraded' | 'offline'; detail: string }>({ state: 'checking', detail: 'Checking backend inference API…' })
   const wc = (text.trim().match(/\S+/g) || []).length
+
+  useEffect(() => {
+    let active = true
+    fetchHealth().then((info: ApiHealthResponse) => {
+      if (!active) return
+      setHealth({
+        state: info.model_available ? 'connected' : 'degraded',
+        detail: info.reason,
+      })
+    }).catch(() => {
+      if (!active) return
+      setHealth({
+        state: 'offline',
+        detail: 'Inference API is not connected. Start the FastAPI backend to run trained-model predictions; no synthetic scores are generated.',
+      })
+    })
+    fetchModels().then(response => {
+      if (!active) return
+      setTaskClasses(current => {
+        const next = { ...current }
+        for (const task of response.tasks) next[task.task] = task.classes
+        return next
+      })
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [])
 
   const run = async () => {
     if (tab === 'compare') { setSim(compareTexts(a, b)); return }
     if (!text.trim()) { setErr('Please enter text to analyze.'); setRes(null); return }
     setErr(''); setBusy(true)
     try {
-      const out = await predictText(text, focus, model)
-      const r = toResult(out)
-      setRes(r)
-      onAdd({ id: 'AN-2026-' + String(count + 1).padStart(3, '0'), preview: text.trim().slice(0, 38) + '…', text: text.trim(), label: r.label, available: out.status === 'ok', graph: false, res: r, ts: Date.now() })
+      // The backend runs the prediction once and persists the analysis before
+      // returning. If persistence fails the request fails, so the UI never shows
+      // an analysis that was not actually saved.
+      const detail = await createAnalysis(text, focus, model)
+      const row = rowFromAnalysis(detail)
+      setRes(row.res ?? null)
+      onAdd(row)
     } catch (e) {
       setRes(null)
-      setErr(e instanceof Error ? `${e.message} No demo fallback was used.` : 'The analysis request failed. No demo fallback was used.')
+      setErr(e instanceof Error ? `${e.message} No analysis was saved and no demo fallback was used.` : 'The analysis request failed. No analysis was saved and no demo fallback was used.')
     } finally {
       setBusy(false)
     }
@@ -118,8 +126,8 @@ export default function AnalyzeText({ onAdd, count }: { onAdd: (r: Row) => void;
             <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste or type your paragraph here..." className="mt-3 h-64 w-full resize-y rounded-2xl border border-lilac bg-white/90 p-4 text-[17px] outline-none placeholder:text-purple focus:border-purple" />
           </>) : (<div className="mt-6 grid gap-4 md:grid-cols-2">{[['Text A', a, setA], ['Text B', b, setB]].map(([l, v, f]: any) => <div key={l}><h3 className="mb-2 text-lg font-bold">{l}</h3><textarea value={v} onChange={e => f(e.target.value)} placeholder="Paste text here..." className="h-60 w-full resize-y rounded-2xl border border-lilac bg-white/90 p-4 outline-none placeholder:text-purple focus:border-purple" /></div>)}</div>)}
           {tab === 'single' && <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <div><p className="mb-2 px-1 font-bold">Analysis Model</p><Select icon={<Network size={20} />} value={model} onChange={() => undefined} options={[['multi', 'MVGR-AI (Multi-View)']]} disabled /><p className="mt-1.5 px-1 text-xs text-slate-500">Fusion always uses both lexical and syntactic views.</p></div>
-            <div><p className="mb-2 px-1 font-bold">Analysis Focus</p><Select icon={<Target size={20} />} value={focus} onChange={v => setFocus(v as TaskName)} options={TASKS} /><p className="mt-1.5 px-1 text-xs text-slate-500">Task selection is sent to the backend prediction endpoint.</p></div></div>}
+            <div><p className="mb-2 px-1 font-bold">Analysis Model</p><Select icon={<Network size={20} />} value={model} onChange={() => undefined} options={[['multi', 'MVGR-AI (Multi-View)']]} disabled /><p className="mt-1.5 px-1 text-xs text-slate-500">Fusion always uses deterministic + lexical/syntactic views.</p><p className={`mt-2 rounded-xl px-3 py-2 text-xs font-medium ${health.state === 'connected' ? 'bg-emerald-50 text-emerald-800' : health.state === 'checking' ? 'bg-lilac/40 text-slate-600' : 'bg-amber-50 text-amber-900'}`}>{health.detail}</p></div>
+            <div><p className="mb-2 px-1 font-bold">Analysis Focus</p><Select icon={<Target size={20} />} value={focus} onChange={v => setFocus(v as TaskName)} options={TASKS} /><p className="mt-1.5 px-1 text-xs text-slate-500">Task selection is sent to the backend prediction endpoint.</p><p className="mt-2 rounded-xl bg-lilac/50 p-3 text-sm">Supported classes: <b>{(res?.model?.task === focus ? res.model.classes : taskClasses[focus]).join(' · ')}</b></p>{focus === 'biscope_ai_only' && <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">BiScope is an AI-original vs AI-paraphrased task. It cannot identify human text; its predictions must not be interpreted as human-vs-AI results.</p>}</div></div>}
           {err && <p className="mt-3 font-semibold text-[#d4234f]">{err}</p>}
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <button onClick={clear} className="flex w-48 items-center justify-center gap-2.5 rounded-full border border-lilac bg-white/90 py-3.5 text-lg font-semibold shadow-sm hover:-translate-y-0.5"><Trash2 size={22} />Clear</button>
@@ -137,10 +145,15 @@ export default function AnalyzeText({ onAdd, count }: { onAdd: (r: Row) => void;
         </div>
       </div>
       {sim !== null && tab === 'compare' && <div className={`${card} mt-5 p-6`}><h3 className="text-xl font-bold">Vocabulary overlap: {sim}%</h3><div className="mt-3 h-2.5 rounded-full bg-lilac"><div className="h-full rounded-full bg-gradient-to-r from-purple to-violet" style={{ width: `${sim}%` }} /></div><p className="mt-3 text-sm italic text-slate-500">Demo only: word-overlap (Jaccard) of content words, not the trained model.</p></div>}
-      {res && tab === 'single' && <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-        <ModelResult row={{ id: '', preview: '', text, label: res.label, available: res.model?.status === 'ok', graph: false, ts: Date.now(), res }} />
-        {opts.graph && <div className={`${card} p-6`}><h3 className="mb-2 flex items-center gap-2 text-xl font-bold"><Network className="text-violet" />Sentence graph</h3>
-          <p className="text-slate-500">The prediction endpoint does not return a sentence graph. Graph evidence is therefore unavailable for this result; no demo graph is substituted.</p></div>}
+      {res && tab === 'single' && <div className="mt-5 space-y-5">
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
+          <ModelResult row={{ id: '', preview: '', text, label: res.label, available: res.model?.status === 'ok', graph: false, ts: Date.now(), res }} />
+          {opts.graph && <div className={`${card} p-6`}>
+            <h3 className="mb-3 flex items-center gap-2 text-xl font-bold"><Network className="text-violet" />Graph evidence</h3>
+            <GraphExplorer compact rows={[{ id: 'AN-current', preview: text.slice(0, 38) + '…', text, label: res.label, available: res.model?.status === 'ok', graph: Boolean(res.model?.graphs?.length), isDemo: false, res, ts: Date.now() }]} />
+          </div>}
+        </div>
+        <FingerprintWatermark evidence={res.model?.evidence ?? null} reason={res.model?.evidenceReason} />
       </div>}
     </>
   )

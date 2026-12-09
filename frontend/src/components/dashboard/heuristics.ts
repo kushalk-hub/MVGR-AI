@@ -1,7 +1,9 @@
 // Demo-only heuristics ported from the dashboard prototype. NOT the trained MVGR-AI model.
+import type { AnalysisDetail, PredictResponse } from '../../lib/api'
+
 export interface ModelEvidence {
   task: string
-  status: 'ok' | 'unavailable' | 'error'
+  status: 'ok' | 'unavailable' | 'error' | 'insufficient_evidence'
   label: string | null
   probabilities: Record<string, number> | null
   positiveClass: string
@@ -13,9 +15,68 @@ export interface ModelEvidence {
   probability?: number | null
   familyProbabilities?: Record<string, number> | null
   architecture?: string | null
+  classes: string[]
+  graphs: import('../../lib/api').GraphView[] | null
+  graphReason: string | null
+  evidence: import('../../lib/api').EvidenceSummary | null
+  evidenceReason: string | null
+  wordCount: number | null
+  minimumSupportedWords: number | null
 }
-export interface Row { id: string; preview: string; text: string; label: string; available: boolean; graph: boolean; ts: number; res?: Result }
+export interface Row { id: string; preview: string; text: string; label: string; available: boolean; graph: boolean; ts: number; isDemo?: boolean; res?: Result }
 export interface Result { label: string; score: number; views: [string, number][]; hits: number; burst: number; hum: number; links: number; sentences: string[]; lens: number[]; edges: [number, number, number][]; model?: ModelEvidence }
+
+/** Build the dashboard result model from the exact backend prediction payload. */
+export function toResult(out: PredictResponse): Result {
+  const probabilities = out.probabilities ?? {}
+  const positive = probabilities[out.positive_class]
+  return {
+    label: out.label ?? (out.status === 'insufficient_evidence' ? 'Insufficient Evidence' : out.status === 'ok' ? 'Unknown' : 'Model unavailable'),
+    score: positive == null ? 0 : Math.round(positive * 100),
+    views: Object.entries(probabilities).map(([name, value]) => [name.replace(/_/g, ' '), Math.round(value * 100)] as [string, number]),
+    hits: 0, burst: 0, hum: 0, links: 0, sentences: [], lens: [], edges: [],
+    model: {
+      task: out.task,
+      status: out.status,
+      label: out.label,
+      probabilities: out.probabilities,
+      positiveClass: out.positive_class,
+      threshold: out.fusion?.threshold ?? null,
+      reason: out.reason,
+      missing: out.missing_artifacts,
+      timingMs: out.timing_ms,
+      candidate: out.fusion?.candidate ?? null,
+      probability: out.probability ?? null,
+      familyProbabilities: out.family_probabilities ?? null,
+      architecture: out.architecture ?? out.fusion?.candidate ?? null,
+      classes: out.classes,
+      graphs: out.graphs,
+      graphReason: out.graph_reason,
+      evidence: out.evidence,
+      evidenceReason: out.evidence_reason,
+      wordCount: out.word_count,
+      minimumSupportedWords: out.minimum_supported_words,
+    },
+  }
+}
+
+/** Convert a persisted backend analysis into the dashboard row shape. */
+export function rowFromAnalysis(detail: AnalysisDetail): Row {
+  const res = toResult(detail.prediction)
+  const parsed = Date.parse(detail.created_at)
+  return {
+    id: detail.id,
+    preview: detail.preview,
+    text: detail.text,
+    label: res.label,
+    available: detail.prediction.status === 'ok',
+    graph: detail.graphs.length > 0,
+    isDemo: false,
+    res,
+    ts: Number.isFinite(parsed) ? parsed : Date.now(),
+  }
+}
+
 
 const PH = ['moreover', 'furthermore', 'in conclusion', 'transformative', 'delve', 'crucial', 'landscape', 'leverag', 'significant', 'comprehensive', 'pivotal', 'enhanc', 'it is important', 'overall', 'rapid advancement', 'plays a']
 const STOP = new Set('the a an of to and in is it that for on with as are was be this by at or from has have had its not but they their which can will'.split(' '))
@@ -42,7 +103,7 @@ export function analyzeText(raw: string, model: string, focus: string): Result |
   let label = score >= 62 ? 'AI-generated' : score <= 38 ? 'Human-written' : 'Mixed / paraphrased'
   if (focus === 'ai') label = score >= 50 ? 'AI-generated' : 'Human-written'
   if (focus === 'para') label = sem >= 50 ? 'Likely paraphrased' : 'Not paraphrased'
-  return { label, score, views: [['Lexical view (phrases)', lex], ['Structural view (rhythm)', str], ['Semantic view (overlap)', sem]], hits, burst, hum, links: edges.length, sentences: G, lens: L, edges }
+  return { label, score, views: [['Lexical cues (demo)', lex], ['Cadence cues (demo)', str], ['Token overlap (demo)', sem]], hits, burst, hum, links: edges.length, sentences: G, lens: L, edges }
 }
 
 export function compareTexts(a: string, b: string) {

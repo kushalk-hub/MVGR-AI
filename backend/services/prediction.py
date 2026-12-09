@@ -19,8 +19,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from backend.inference.artifacts import DETERMINISTIC_DEPLOYMENT
+from backend.inference.artifacts import (
+    DETERMINISTIC_DEPLOYMENT,
+    GRAPH_BUILD_REPORT,
+    GRAPH_CONFIG,
+)
 from backend.inference.pipeline import RealInferencePipeline
+from backend.services.short_text_policy import short_text_insufficient_evidence
 from backend.services.tasks import (
     TASK_ORDER,
     FusionSpec,
@@ -29,6 +34,7 @@ from backend.services.tasks import (
     task_spec,
 )
 from shared.paths import REPO_ROOT
+from shared.preprocessing.text import word_count
 
 GENERATED = REPO_ROOT / "reports" / "fusion" / "generated"
 ESTIMATORS = GENERATED / "estimators"
@@ -255,7 +261,47 @@ def _base_response(task: str, pre: Preflight) -> dict[str, Any]:
         "probability": None,
         "family_probabilities": None,
         "architecture": None,
+        "graphs": None,
+        "graph_reason": None,
+        "evidence": None,
+        "evidence_reason": None,
     }
+
+
+def _graph_evidence(task: str, text: str) -> list[dict[str, Any]]:
+    """Build genuine configured graph views as optional evidence after scoring."""
+    import json
+
+    from graph_engine.graph_builder import build_graph
+    from graph_model.graph_construction.builder import load_graph_config
+
+    report = json.loads(GRAPH_BUILD_REPORT.read_text(encoding="utf-8"))
+    graph_config = load_graph_config(str(GRAPH_CONFIG))
+    views: list[dict[str, Any]] = []
+    for view in VIEWS:
+        manifest = report["manifests"][view]
+        view_config = dict(graph_config["views"][view])
+        view_config["shared_max_nodes"] = int(graph_config["shared"]["max_nodes"])
+        record = build_graph(
+            view,
+            sample_id=f"inference:{task}",
+            text=str(text),
+            graph_build_id=str(manifest["graph_build_id"]),
+            config_id=str(manifest["config_id"]),
+            view_config=view_config,
+            graph_spec_version=str(manifest["graph_spec_version"]),
+        )
+        views.append(
+            {
+                "view": view,
+                "graph_spec_version": record["graph_spec_version"],
+                "nodes": record["nodes"],
+                "edges": record["edges"],
+                "empty": record["empty"],
+                "truncated": record["truncated"],
+            }
+        )
+    return views
 
 
 def predict_text(text: str, task: str, model: str = "multi") -> dict[str, Any]:
@@ -285,11 +331,26 @@ def predict_text(text: str, task: str, model: str = "multi") -> dict[str, Any]:
         )
         return response
 
+    # Experimental Task 2 abstention. Disabled by default; when enabled it
+    # returns no label or probabilities and never changes the trained model.
+    short_text = short_text_insufficient_evidence(text, task)
+    if short_text is not None:
+        response.update(short_text)
+        return response
+
     # Real online inference: raw text -> deterministic + GNN families -> fusion.
     pipeline = _get_pipeline()
     started = time.perf_counter()
     result = pipeline.predict(task, text)
     timing_ms = round((time.perf_counter() - started) * 1000, 3)
+    # Graph visualization is optional evidence. A graph rendering failure must
+    # never invalidate or alter a successful prediction or its fusion scores.
+    try:
+        graphs = _graph_evidence(task, text)
+        graph_reason = None
+    except Exception as exc:  # noqa: BLE001 - preserve successful inference
+        graphs = None
+        graph_reason = f"Graph evidence unavailable: {type(exc).__name__}: {exc}"
 
     spec = task_spec(task)
     predicted_index = int(result["label"])
@@ -313,6 +374,11 @@ def predict_text(text: str, task: str, model: str = "multi") -> dict[str, Any]:
             "reason": "",
             "missing_artifacts": [],
             "timing_ms": timing_ms,
+            "graphs": graphs,
+            "graph_reason": graph_reason,
+            "evidence": result.get("evidence"),
+            "evidence_reason": result.get("evidence_reason"),
+            "word_count": word_count(text),
         }
     )
     return response

@@ -6,7 +6,7 @@ export const NAV: [View, string, typeof Home][] = [['overview', 'Overview', Home
 const BOTTOM: [View, string, typeof Home][] = [['settings', 'Settings', Settings], ['docs', 'Documentation', BookOpen]]
 
 export default function Sidebar({ view, setView }: { view: View; setView: (v: View) => void }) {
-  const on = (id: View) => view === id || (id === 'evidence' && view === 'report')
+  const on = (id: View) => view === id
   const item = ([id, l, I]: [View, string, typeof Home]) => (
     <button key={id} onClick={() => setView(id)} className={`flex w-full items-center gap-4 rounded-2xl px-4 py-3 text-left text-[17px] font-medium transition hover:bg-lilac/70 ${on(id) ? 'bg-lilac font-bold text-deep' : ''}`}><I size={24} strokeWidth={1.8} className="text-violet" />{l}</button>)
   return (

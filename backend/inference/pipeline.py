@@ -21,6 +21,7 @@ from backend.inference import fusion as fusion_module
 from backend.inference import gnn_v1 as gnn_v1_module
 from backend.inference import gnn_v2 as gnn_v2_module
 from backend.inference.deterministic import DeterministicAdapter, load_adapters
+from backend.inference.evidence import summarize_evidence
 from backend.inference.artifacts import SEEDS, VIEWS
 from backend.inference.fusion import fuse
 from backend.services.tasks import TASK_ORDER, fusion_spec, task_spec
@@ -56,10 +57,12 @@ class RealInferencePipeline:
     # ------------------------------------------------------------------ #
     # family probabilities
     # ------------------------------------------------------------------ #
-    def _family_deterministic(self, task: str, text: str) -> float:
+    def _family_deterministic(
+        self, task: str, text: str
+    ) -> tuple[float, dict[str, Any]]:
         adapter = self.deterministic[task]
-        prediction = adapter.predict(text)
-        return float(prediction.probability)
+        prediction, bundle = adapter.predict_with_evidence(text)
+        return float(prediction.probability), bundle
 
     def _family_gnn_v1(self, task: str, text: str) -> float:
         adapters = self._v1[task]
@@ -87,25 +90,42 @@ class RealInferencePipeline:
                 values.append(float(adapter.probability(str(text))))
         return float(sum(values) / len(values))
 
-    def family_probabilities(self, task: str, text: str) -> FamilyProbs:
+    def _families_with_evidence(
+        self, task: str, text: str
+    ) -> tuple[FamilyProbs, dict[str, Any]]:
         task_spec(task)
         result: FamilyProbs = {}
-        result["deterministic"] = self._family_deterministic(task, text)
+        deterministic_probability, bundle = self._family_deterministic(task, text)
+        result["deterministic"] = deterministic_probability
         spec = fusion_spec(task)
         if "gnn_v1" in spec.families:
             result["gnn_v1"] = self._family_gnn_v1(task, text)
         if "gnn_v2" in spec.families:
             result["gnn_v2"] = self._family_gnn_v2(task, text)
-        return result
+        return result, bundle
+
+    def family_probabilities(self, task: str, text: str) -> FamilyProbs:
+        families, _ = self._families_with_evidence(task, text)
+        return families
 
     # ------------------------------------------------------------------ #
     # full prediction
     # ------------------------------------------------------------------ #
     def predict(self, task: str, text: str) -> dict[str, Any]:
         task_spec(task)
-        families = self.family_probabilities(task, text)
+        families, bundle = self._families_with_evidence(task, text)
         spec = fusion_spec(task)
         fused = fuse(task, probability_by_family=families, spec=spec)
+        # Evidence is derived from the very tables the deterministic branch just
+        # consumed. A summary failure must never invalidate the prediction.
+        evidence: dict[str, Any] | None
+        evidence_reason: str | None
+        try:
+            evidence = summarize_evidence(text, bundle)
+            evidence_reason = None
+        except Exception as exc:  # noqa: BLE001 - preserve the successful prediction
+            evidence = None
+            evidence_reason = f"Evidence summary unavailable: {type(exc).__name__}: {exc}"
         return {
             "task": task,
             "label": int(fused["label"]),
@@ -126,6 +146,8 @@ class RealInferencePipeline:
             "class_names": list(task_spec(task).class_names),
             "positive_name": task_spec(task).positive_name,
             "negative_name": task_spec(task).negative_name,
+            "evidence": evidence,
+            "evidence_reason": evidence_reason,
         }
 
     # ------------------------------------------------------------------ #

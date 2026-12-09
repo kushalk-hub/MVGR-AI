@@ -127,7 +127,34 @@ def writeprints_vocabulary_sha(path: Path | None = None, config_name: str = DEFA
     return digest.hexdigest()
 
 
-def _tables_for_text(config: dict[str, Any], text: str) -> dict[str, pd.DataFrame | None]:
+def _extraction_config(config_name: str) -> dict[str, Any]:
+    """Load the extraction config and redirect the GLTR checkpoint to a temp dir."""
+
+    from shared.paths import load_config
+
+    config = copy.deepcopy(load_config(config_name))
+    checkpoint = config.setdefault("gltr", {}).setdefault("checkpoint", {})
+    checkpoint["enabled"] = True
+    checkpoint["path"] = str(
+        Path(tempfile.gettempdir()) / "mvgr_gltr_inference_checkpoint.csv"
+    )
+    return config
+
+
+def extract_document_with_tables(
+    text: str,
+    config_name: str = DEFAULT_CONFIG_NAME,
+) -> dict[str, Any]:
+    """Run every documented extractor once and return the raw feature tables.
+
+    The returned mapping contains the four feature tables together with the
+    per-module status dictionaries emitted by the extraction pipeline. Callers
+    can therefore summarise the evidence without extracting the text twice.
+    """
+
+    if not isinstance(text, str) or not text.strip():
+        raise FeatureExtractionError("text is empty")
+
     _ensure_script_path()
     from fingerprint_pipeline import (  # type: ignore[import-not-found]
         _parse_corpus,
@@ -136,6 +163,7 @@ def _tables_for_text(config: dict[str, Any], text: str) -> dict[str, pd.DataFram
         run_watermark,
     )
 
+    config = _extraction_config(config_name)
     stylo_cfg = config.get("stylometric", {})
     corpus = _parse_corpus(
         [str(text)],
@@ -144,9 +172,9 @@ def _tables_for_text(config: dict[str, Any], text: str) -> dict[str, pd.DataFram
     )
     frame = pd.DataFrame([{**_placeholders(config), TEXT_COLUMN: str(text)}])
 
-    stylometric, _ = run_stylometric(config, frame, corpus=corpus)
-    gltr, _ = run_gltr(config, frame, resume=False)
-    watermark, _ = run_watermark(config, frame)
+    stylometric, stylometric_status = run_stylometric(config, frame, corpus=corpus)
+    gltr, gltr_status = run_gltr(config, frame, resume=False)
+    watermark, watermark_status = run_watermark(config, frame)
 
     extractor = _build_extractor(DEFAULT_CONFIG_NAME)
     parsed = corpus[0]
@@ -156,35 +184,31 @@ def _tables_for_text(config: dict[str, Any], text: str) -> dict[str, pd.DataFram
     writeprints = pd.DataFrame([{ID_COLUMN: "inference:0", **writeprints_values}])
 
     return {
-        "stylometric": stylometric,
-        "writeprints": writeprints,
-        "gltr": gltr,
-        "watermark": watermark,
+        "config": config,
+        "tables": {
+            "stylometric": stylometric,
+            "writeprints": writeprints,
+            "gltr": gltr,
+            "watermark": watermark,
+        },
+        "status": {
+            "stylometric": stylometric_status,
+            "gltr": gltr_status,
+            "watermark": watermark_status,
+        },
     }
 
 
-def extract_document_features(
-    text: str,
-    *,
-    feature_names: list[str],
-    config_name: str = DEFAULT_CONFIG_NAME,
+def _tables_for_text(config: dict[str, Any], text: str) -> dict[str, pd.DataFrame | None]:
+    """Backwards-compatible helper returning only the feature tables."""
+
+    _ = config  # the config is reloaded identically inside extract_document_with_tables
+    return extract_document_with_tables(text)["tables"]
+
+
+def feature_values(
+    tables: dict[str, pd.DataFrame | None], feature_names: list[str]
 ) -> dict[str, float]:
-    """Extract exactly ``feature_names`` for one document using saved artifacts."""
-
-    from shared.paths import load_config
-
-    if not isinstance(text, str) or not text.strip():
-        raise FeatureExtractionError("text is empty")
-
-    config = copy.deepcopy(load_config(config_name))
-    checkpoint = config.setdefault("gltr", {}).setdefault("checkpoint", {})
-    checkpoint["enabled"] = True
-    checkpoint["path"] = str(
-        Path(tempfile.gettempdir()) / "mvgr_gltr_inference_checkpoint.csv"
-    )
-
-    tables = _tables_for_text(config, text)
-
     values: dict[str, float] = {}
     for feature_name in feature_names:
         family = None
@@ -206,9 +230,23 @@ def extract_document_features(
     return values
 
 
+def extract_document_features(
+    text: str,
+    *,
+    feature_names: list[str],
+    config_name: str = DEFAULT_CONFIG_NAME,
+) -> dict[str, float]:
+    """Extract exactly ``feature_names`` for one document using saved artifacts."""
+
+    tables = extract_document_with_tables(text, config_name)["tables"]
+    return feature_values(tables, feature_names)
+
+
 __all__ = [
     "DEFAULT_CONFIG_NAME",
     "FeatureExtractionError",
     "extract_document_features",
+    "extract_document_with_tables",
+    "feature_values",
     "writeprints_vocabulary_sha",
 ]

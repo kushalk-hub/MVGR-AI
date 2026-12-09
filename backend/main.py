@@ -9,6 +9,12 @@ GET  /api/health                 inference gate and prediction-artifact status
 GET  /api/models                 task/class mappings and finalized fusion config
 POST /api/predict                task-aware prediction or honest "unavailable"
 POST /api/predict/batch          ordered batch prediction with per-item errors
+POST /api/analyses               run one prediction and persist it
+GET  /api/analyses               persisted analysis history (full records)
+GET  /api/analyses/{id}          one persisted analysis
+GET  /api/analyses/{id}/graph    stored lexical/syntactic graphs
+GET  /api/analyses/{id}/evidence stored fingerprint/watermark evidence
+DELETE /api/analyses/{id}        authorized deletion (MVGR_ADMIN_TOKEN)
 
 The API is deliberately honest: without an approved model bundle it returns a
 valid report with ``classification.status = "unavailable"`` instead of a guess.
@@ -56,8 +62,8 @@ if _origins:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=_origins,
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST", "DELETE"],
+        allow_headers=["Content-Type", "X-Admin-Token"],
     )
 
 for router in ROUTERS:

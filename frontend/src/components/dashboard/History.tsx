@@ -16,7 +16,7 @@ function Sel({ value, onChange, children }: { value: string | number; onChange: 
   return <div className="relative"><select value={value} onChange={e => onChange(e.target.value)} className={`${box} w-full appearance-none py-3.5 pl-6 pr-12 text-[18px] font-bold outline-none`}>{children}</select><ChevronDown className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2" size={22} /></div>
 }
 
-export default function History({ rows, onView }: { rows: Row[]; onView: (r: Row) => void }) {
+export default function History({ rows, onView, persistedCount }: { rows: Row[]; onView: (r: Row) => void; persistedCount?: number }) {
   const [q, setQ] = useState(''), [status, setStatus] = useState('all'), [range, setRange] = useState(30), [page, setPage] = useState(1)
   const latest = Math.max(0, ...rows.map(r => r.ts)) // range is measured back from the newest record
   const list = rows.filter(r => (r.id + r.text).toLowerCase().includes(q.toLowerCase())
@@ -35,10 +35,11 @@ export default function History({ rows, onView }: { rows: Row[]; onView: (r: Row
         <table className="w-full min-w-[820px] text-left text-[17px]">
           <thead><tr className="bg-lilac/60 text-[18px]">{['Analysis ID', 'Input Preview', 'Classification', 'Graph', 'Date', 'Action'].map((h, i) => <th key={h} className={`p-4 font-bold ${i === 0 ? 'rounded-l-2xl' : ''} ${i === 5 ? 'rounded-r-2xl text-center' : ''}`}>{h}</th>)}</tr></thead>
           <tbody>{view.map(r => <tr key={r.id} className="border-b border-lilac/60 last:border-0">
-            <td className="p-4 font-medium">{r.id}</td><td className="p-4">{r.preview}</td><td className="p-3"><Pill ok={r.available} /></td><td className="p-3"><Pill ok={r.graph} /></td><td className="p-4">{fmtShort(r.ts)}</td>
+            <td className="p-4 font-medium">{r.id}{r.isDemo && <span className="ml-2 rounded-full bg-lilac/70 px-2 py-0.5 text-xs font-semibold text-deep">Demo</span>}</td><td className="p-4">{r.preview}</td><td className="p-3"><Pill ok={r.available} /></td><td className="p-3"><Pill ok={r.graph} /></td><td className="p-4">{fmtShort(r.ts)}</td>
             <td className="p-3 text-center"><button onClick={() => onView(r)} className="inline-flex items-center gap-2 rounded-full border border-purple/50 bg-lilac/60 px-6 py-2 font-bold text-deep transition hover:-translate-y-0.5">View <ArrowRight size={18} /></button></td></tr>)}
             {!view.length && <tr><td colSpan={6} className="p-8 text-center text-slate-500">No analyses match your filters.</td></tr>}</tbody></table>
       </div>
+      {rows.some(r => r.isDemo) && <p className="mt-3 text-xs italic text-slate-500">Records labelled “Demo” are demonstration placeholders, not persisted user analyses. Live analyses created through the backend use backend-generated AN-IDs and survive a page refresh.{(persistedCount ?? 0) === 0 ? ' No persisted analyses exist yet — submit a text on Analyze Text to create the first one.' : ` ${persistedCount} persisted ${persistedCount === 1 ? 'analysis is' : 'analyses are'} stored on the backend.`}</p>}
       <div className="mt-6 flex items-center justify-center gap-2.5">
         <button aria-label="Previous page" onClick={() => pg(cur - 1)} className="p-2"><ChevronLeft /></button>
         {pageList(cur, pages).map((p, i) => p === '…' ? <span key={i} className="px-2 text-slate-500">…</span> :

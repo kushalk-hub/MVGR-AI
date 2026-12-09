@@ -61,6 +61,97 @@ class ArtifactStatus(BaseModel):
     note: str = ""
 
 
+class GraphNode(BaseModel):
+    node_id: int
+    token: str
+    node_type: str
+    position: int
+    sentence_index: int
+    is_stopword: bool
+    pos: str | None = None
+
+
+class GraphEdge(BaseModel):
+    source: int
+    target: int
+    edge_type: str
+    weight: float
+    directed: bool
+    distance: int
+    dependency: str | None = None
+    sentence_index: int | None = None
+
+
+class GraphView(BaseModel):
+    view: str
+    graph_spec_version: str
+    nodes: list[GraphNode]
+    edges: list[GraphEdge]
+    empty: bool
+    truncated: bool
+
+
+class EvidenceFeature(BaseModel):
+    name: str
+    label: str
+    value: float | None = None
+
+
+class EvidenceFeatureGroup(BaseModel):
+    name: str
+    description: str = ""
+    status: str
+    reason: str = ""
+    features: list[EvidenceFeature] = Field(default_factory=list)
+
+
+class ReferenceIndexInfo(BaseModel):
+    label: str = "Reference matching"
+    status: str
+    reason: str = ""
+
+
+class FingerprintEvidence(BaseModel):
+    status: str
+    sha256: str
+    sha256_note: str = ""
+    hash_algorithm: str = "SHA-256"
+    characters: int
+    words: int
+    sentences: int
+    groups: list[EvidenceFeatureGroup] = Field(default_factory=list)
+    reference_index: ReferenceIndexInfo
+
+
+class WatermarkFeatureExtraction(BaseModel):
+    status: str
+    provider: str
+    reason: str = ""
+    features: list[EvidenceFeature] = Field(default_factory=list)
+
+
+class WatermarkDetection(BaseModel):
+    status: str
+    provider: str
+    detected: bool | None = None
+    confidence: Probability | None = None
+    key_configured: bool = False
+    details: str = ""
+    note: str = ""
+
+
+class WatermarkEvidence(BaseModel):
+    feature_extraction: WatermarkFeatureExtraction
+    detection: WatermarkDetection
+    thresholds: dict[str, float | int] = Field(default_factory=dict)
+
+
+class EvidenceSummary(BaseModel):
+    fingerprint: FingerprintEvidence
+    watermark: WatermarkEvidence
+    limitations: list[str] = Field(default_factory=list)
+
+
 class PredictResponse(BaseModel):
     status: str
     task: str
@@ -77,6 +168,12 @@ class PredictResponse(BaseModel):
     missing_artifacts: list[str] = Field(default_factory=list)
     artifacts: list[ArtifactStatus] = Field(default_factory=list)
     timing_ms: float | None = None
+    graphs: list[GraphView] | None = None
+    graph_reason: str | None = None
+    evidence: EvidenceSummary | None = None
+    evidence_reason: str | None = None
+    word_count: int | None = None
+    minimum_supported_words: int | None = None
 
 
 class BatchPredictResult(PredictResponse):
@@ -124,7 +221,18 @@ __all__ = [
     "BatchPredictRequest",
     "BatchPredictResponse",
     "BatchPredictResult",
+    "EvidenceFeature",
+    "EvidenceFeatureGroup",
+    "EvidenceSummary",
+    "FingerprintEvidence",
     "FusionInfo",
+    "GraphEdge",
+    "GraphNode",
+    "GraphView",
     "PredictRequest",
     "PredictResponse",
+    "ReferenceIndexInfo",
+    "WatermarkDetection",
+    "WatermarkEvidence",
+    "WatermarkFeatureExtraction",
 ]

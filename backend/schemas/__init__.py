@@ -1,5 +1,14 @@
 """Backend request/response schemas."""
 
+from backend.schemas.analyses import (
+    AnalysisCreateRequest,
+    AnalysisDetail,
+    AnalysisEvidenceResponse,
+    AnalysisGraphResponse,
+    AnalysisListResponse,
+    AnalysisSummary,
+    DeleteAnalysisResponse,
+)
 from backend.schemas.predict import (
     MAX_BATCH_ITEMS,
     MAX_TEXT_CHARS,
@@ -12,9 +21,17 @@ from backend.schemas.predict import (
     BatchPredictRequest,
     BatchPredictResponse,
     BatchPredictResult,
+    EvidenceFeature,
+    EvidenceFeatureGroup,
+    EvidenceSummary,
+    FingerprintEvidence,
     FusionInfo,
     PredictRequest,
     PredictResponse,
+    ReferenceIndexInfo,
+    WatermarkDetection,
+    WatermarkEvidence,
+    WatermarkFeatureExtraction,
 )
 from backend.schemas.requests import AnalyzeRequest, HealthResponse
 
@@ -22,7 +39,14 @@ __all__ = [
     "MAX_BATCH_ITEMS",
     "MAX_TEXT_CHARS",
     "TASK_CHOICES",
+    "AnalysisCreateRequest",
+    "AnalysisDetail",
+    "AnalysisEvidenceResponse",
+    "AnalysisGraphResponse",
+    "AnalysisListResponse",
+    "AnalysisSummary",
     "AnalyzeRequest",
+    "DeleteAnalysisResponse",
     "ApiHealthResponse",
     "ApiModelsResponse",
     "ApiTaskInfo",
@@ -31,8 +55,16 @@ __all__ = [
     "BatchPredictRequest",
     "BatchPredictResponse",
     "BatchPredictResult",
+    "EvidenceFeature",
+    "EvidenceFeatureGroup",
+    "EvidenceSummary",
+    "FingerprintEvidence",
     "FusionInfo",
     "HealthResponse",
     "PredictRequest",
     "PredictResponse",
+    "ReferenceIndexInfo",
+    "WatermarkDetection",
+    "WatermarkEvidence",
+    "WatermarkFeatureExtraction",
 ]

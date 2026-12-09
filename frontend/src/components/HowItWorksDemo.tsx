@@ -137,10 +137,10 @@ export default function HowItWorksDemo() {
   return (
     <Section
       id="how-it-works"
-      badge="Interactive Live Walkthrough"
+      badge="Interactive Walkthrough (Demo)"
       title="See How MVGR-AI Operates in Practice"
-      text="Follow this 4-step workflow to see how raw text transforms into inspectable multi-view graph evidence. Click the interactive presets below to watch the graph update in real-time."
-      note="This demo runs the real client-side multi-view graph engine in your browser with zero latency."
+      text="Follow this 4-step illustration to see how raw text is decomposed into structural and lexical signals. For trained MVGR-AI model predictions, use the API-backed Workstation."
+      note="Client-side heuristic illustration only (not the trained MVGR-AI deterministic + GNN fusion model)."
       actionButton={
         <div className="flex items-center gap-2">
           <a
@@ -290,14 +290,14 @@ export default function HowItWorksDemo() {
                   {/* Model Mode Selector */}
                   <div className="pt-2">
                     <span className="block text-xs font-bold text-slate-700 mb-2 dark:text-purple-200">
-                      Select Graph Representation View:
+                      Select Heuristic Preview Mode:
                     </span>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {[
-                        ['multi', 'Full Multi-View', 'Semantic + Struct + Lex'],
-                        ['lex', 'Lexical View', 'Phrases & Style'],
-                        ['str', 'Structural View', 'Length & Cadence'],
-                        ['sem', 'Semantic View', 'Topic Overlap'],
+                        ['multi', 'Combined Heuristic', 'Lexical + Struct + Overlap'],
+                        ['lex', 'Lexical Cues', 'Phrases & Style'],
+                        ['str', 'Cadence Cues', 'Length & Burstiness'],
+                        ['sem', 'Token Overlap', 'Sentence Co-occurrence'],
                       ].map(([id, title, sub]) => (
                         <button
                           key={id}
@@ -321,17 +321,17 @@ export default function HowItWorksDemo() {
               {activeStep === 2 && (
                 <div className="space-y-4">
                   <p className="text-sm text-slate-600 leading-relaxed dark:text-purple-200/80">
-                    MVGR-AI decomposes the input text into three distinct linguistic representations simultaneously:
+                    This browser illustration computes three lightweight demo cues (whereas the backend MVGR-AI model uses Deterministic features + Lexical &amp; Syntactic graphs):
                   </p>
 
                   <div className="grid gap-3 sm:grid-cols-3">
                     <div className="rounded-xl border border-lilac/60 bg-white/80 p-3.5 dark:border-purple-800/40 dark:bg-[#1C1636]">
                       <div className="flex items-center gap-2 text-violet dark:text-purple-300">
                         <FileText size={18} />
-                        <h5 className="font-bold text-sm text-ink dark:text-purple-50">1. Lexical View</h5>
+                        <h5 className="font-bold text-sm text-ink dark:text-purple-50">1. Lexical Cues (Demo)</h5>
                       </div>
                       <p className="mt-1.5 text-xs text-slate-500 dark:text-purple-300/60">
-                        Tracks formal connective phrases & repetition.
+                        Tracks formal connective phrases &amp; repetition.
                       </p>
                       <div className="mt-3 flex items-baseline justify-between border-t border-lilac/30 pt-2 dark:border-purple-900/40">
                         <span className="text-xs text-slate-500 dark:text-purple-400">Stock Triggers:</span>
@@ -344,10 +344,10 @@ export default function HowItWorksDemo() {
                     <div className="rounded-xl border border-lilac/60 bg-white/80 p-3.5 dark:border-purple-800/40 dark:bg-[#1C1636]">
                       <div className="flex items-center gap-2 text-violet dark:text-purple-300">
                         <Layers size={18} />
-                        <h5 className="font-bold text-sm text-ink dark:text-purple-50">2. Structural View</h5>
+                        <h5 className="font-bold text-sm text-ink dark:text-purple-50">2. Cadence Cues (Demo)</h5>
                       </div>
                       <p className="mt-1.5 text-xs text-slate-500 dark:text-purple-300/60">
-                        Evaluates sentence length burstiness ($\sigma/\mu$).
+                        Evaluates sentence length burstiness (σ/μ).
                       </p>
                       <div className="mt-3 flex items-baseline justify-between border-t border-lilac/30 pt-2 dark:border-purple-900/40">
                         <span className="text-xs text-slate-500 dark:text-purple-400">Burst Variance:</span>
@@ -360,7 +360,7 @@ export default function HowItWorksDemo() {
                     <div className="rounded-xl border border-lilac/60 bg-white/80 p-3.5 dark:border-purple-800/40 dark:bg-[#1C1636]">
                       <div className="flex items-center gap-2 text-violet dark:text-purple-300">
                         <Network size={18} />
-                        <h5 className="font-bold text-sm text-ink dark:text-purple-50">3. Semantic View</h5>
+                        <h5 className="font-bold text-sm text-ink dark:text-purple-50">3. Token Overlap (Demo)</h5>
                       </div>
                       <p className="mt-1.5 text-xs text-slate-500 dark:text-purple-300/60">
                         Builds sentence-to-sentence vocabulary overlap graph.
@@ -514,7 +514,7 @@ export default function HowItWorksDemo() {
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-lilac/40 pb-3 dark:border-purple-900/40">
                         <div>
                           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider dark:text-purple-400">
-                            Determined Classification
+                            Heuristic Preview (Demo Only)
                           </span>
                           <h4 className="text-2xl font-black text-ink flex items-center gap-2 dark:text-purple-50">
                             {analysis.label}
@@ -527,14 +527,14 @@ export default function HowItWorksDemo() {
                                   : 'bg-purple-100 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300'
                               }`}
                             >
-                              {analysis.score}% Likelihood
+                              {analysis.score}% Heuristic Index
                             </span>
                           </h4>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-slate-500 dark:text-purple-400">Confidence:</span>
-                          <span className="font-mono text-lg font-bold text-deep dark:text-purple-200">
-                            {(0.91 + (analysis.score % 8) * 0.01).toFixed(3)}
+                          <span className="text-xs text-slate-500 dark:text-purple-400">Model Confidence:</span>
+                          <span className="font-mono text-sm font-bold text-slate-600 dark:text-purple-300">
+                            Not connected (demo)
                           </span>
                         </div>
                       </div>
@@ -654,7 +654,7 @@ export default function HowItWorksDemo() {
               </div>
               <div className="rounded-lg bg-lilac/60 p-2.5 border border-purple-200 dark:border-purple-700/60 dark:bg-purple-900/50">
                 <span className="text-deep block text-[10px] uppercase font-bold dark:text-purple-200">MVGR-AI Engine</span>
-                <span className="text-deep font-bold dark:text-purple-100">3-View Graph Networks</span>
+                <span className="text-deep font-bold dark:text-purple-100">2-View Graphs + Det. Fusion</span>
               </div>
             </div>
           </Panel>

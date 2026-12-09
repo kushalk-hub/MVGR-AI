@@ -1,28 +1,67 @@
-import { Bot, Database, FileText, Repeat, User } from 'lucide-react'
+import { Bot, Database, FileText, Layers, User } from 'lucide-react'
 import Section, { Panel, PanelTitle } from './Section'
+import { DATASET_METADATA, getAuthorshipDistribution, getSourceDistribution } from '../data/dataset'
 
-const top = [{ i: FileText, l: 'Total Samples', v: '30,000' }, { i: Bot, l: 'AI-generated', v: '10,000' }, { i: User, l: 'Human-written', v: '10,000' }, { i: Repeat, l: 'Paraphrased', v: '10,000' }]
-const split = [{ l: 'Training Set', v: '24,000 (80%)' }, { l: 'Validation Set', v: '3,000 (10%)' }, { l: 'Testing Set', v: '3,000 (10%)' }]
-const bars = (rows: [string, number][]) => rows.map(([l, p]) => (
-  <div key={l} className="mb-2.5 flex items-center gap-3 text-sm"><span className="w-20 shrink-0">{l}</span><div className="h-3 flex-1 rounded bg-lilac/60"><div className="h-3 rounded bg-purple" style={{ width: `${p}%` }} /></div><span className="w-10 text-right">{p}%</span></div>))
-const rows = [['1', 'The rapid development of large language models ...', 'AI-generated', 'Web', 'text-pink-500'], ['2', 'Recent studies show that graph learning can ...', 'Human-written', 'Academic', 'text-violet'], ['3', 'The model was rephrased to improve the fluency ...', 'Paraphrased', 'Web', 'text-emerald-500']]
+const bars = (rows: [string, number, string][]) => rows.map(([l, p, sub]) => (
+  <div key={l} className="mb-2.5 flex items-center gap-3 text-sm">
+    <span className="w-28 shrink-0 truncate" title={l}>{l}</span>
+    <div className="h-3 flex-1 rounded bg-lilac/60"><div className="h-3 rounded bg-purple" style={{ width: `${Math.min(100, Math.max(2, p))}%` }} /></div>
+    <span className="w-20 shrink-0 text-right font-mono text-xs">{sub}</span>
+  </div>
+))
 
 export default function DatasetExplorer() {
+  const authorship = getAuthorshipDistribution()
+  const sources = getSourceDistribution()
+  const top = [
+    { i: FileText, l: 'Total Records', v: DATASET_METADATA.totalRecords.toLocaleString() },
+    { i: Bot, l: 'AI Samples (label=1)', v: DATASET_METADATA.authorshipCounts.ai.toLocaleString() },
+    { i: User, l: 'Human Samples (label=0)', v: DATASET_METADATA.authorshipCounts.human.toLocaleString() },
+    { i: Layers, l: 'PADBen / BiScope', v: `${DATASET_METADATA.sourceCounts.padben.toLocaleString()} / ${DATASET_METADATA.sourceCounts.biscope.toLocaleString()}` },
+  ]
+  const highlights = [
+    { l: 'Original text_type', v: '1,694 (spans Human & AI)' },
+    { l: 'Paraphrased / Deep Para', v: '3,333 / 3,333 (+1,640 Task 2)' },
+    { l: 'Independent Test Set', v: '0 (Strict Val Splits Only)' },
+  ]
+  const aiPct = authorship[0].percentage
+
   return (
-    <Section id="dataset" badge="Dataset Explorer" title="The Data Behind Intelligence." text="A diverse and balanced dataset for studying AI-generated, human-written and paraphrased text."
-      note="Dataset figures are illustrative placeholders from the design reference, not published statistics.">
+    <Section id="dataset" badge="Dataset Explorer" title="The Data Behind Intelligence."
+      text={`Verified ${DATASET_METADATA.totalRecords.toLocaleString()}-record PADBen & BiScope corpus (${DATASET_METADATA.fileName}, SHA-256 ${DATASET_METADATA.sha256Short}) with zero duplicate texts.`}
+      note={DATASET_METADATA.nonExclusivityNote}>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{top.map(({ i: I, l, v }) => <Panel key={l} className="flex items-center gap-3 !p-4"><I className="text-violet" size={30} /><div><p className="text-xs text-slate-500">{l}</p><p className="text-xl font-bold">{v}</p></div></Panel>)}</div>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">{split.map(s => <Panel key={s.l} className="flex items-center gap-3 !p-4"><Database className="text-violet" size={28} /><div><p className="text-xs text-slate-500">{s.l}</p><p className="text-lg font-bold">{s.v}</p></div></Panel>)}</div>
+      <div className="mt-4 grid gap-4 md:grid-cols-3">{highlights.map(s => <Panel key={s.l} className="flex items-center gap-3 !p-4"><Database className="text-violet" size={28} /><div><p className="text-xs text-slate-500">{s.l}</p><p className="text-lg font-bold">{s.v}</p></div></Panel>)}</div>
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Panel><PanelTitle>Data Distribution</PanelTitle><div className="flex items-center gap-5">
-          <div className="grid h-32 w-32 shrink-0 place-items-center rounded-full" style={{ background: 'conic-gradient(#C084FC 0 33.3%, #7C3AED 33.3% 66.6%, #F0ABFC 66.6% 100%)' }}><div className="grid h-20 w-20 place-items-center rounded-full bg-white text-center text-sm font-bold leading-tight">30,000<br /><span className="text-[10px] font-normal text-slate-500">Samples</span></div></div>
-          <ul className="space-y-1.5 text-sm">{[['AI-generated', '#7C3AED'], ['Human-written', '#C084FC'], ['Paraphrased', '#F0ABFC']].map(([n, c]) => <li key={n} className="flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />{n} 33.3%</li>)}</ul></div></Panel>
-        <Panel><PanelTitle>Dataset Split</PanelTitle>{bars([['Train', 80], ['Validation', 10], ['Test', 10]])}</Panel>
-        <Panel><PanelTitle>Source Distribution</PanelTitle>{bars([['Web Text', 40], ['Academic', 25], ['News', 20], ['Other', 15]])}</Panel>
+        <Panel><PanelTitle>Authorship &amp; Sources</PanelTitle><div className="flex items-center gap-5">
+          <div className="grid h-32 w-32 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(#7C3AED 0 ${aiPct}%, #C084FC ${aiPct}% 100%)` }}>
+            <div className="grid h-20 w-20 place-items-center rounded-full bg-white text-center text-sm font-bold leading-tight">{DATASET_METADATA.totalRecords.toLocaleString()}<br /><span className="text-[10px] font-normal text-slate-500">Records</span></div>
+          </div>
+          <ul className="space-y-1.5 text-sm">
+            {authorship.map(a => <li key={a.label} className="flex items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: a.color }} />{a.label.replace(' (label=1)', '').replace(' (label=0)', '')}: {a.count.toLocaleString()} ({a.percentage}%)</li>)}
+            {sources.map(s => <li key={s.label} className="flex items-center gap-2 text-xs text-slate-500"><i className="h-2 w-2 shrink-0 rounded-full bg-purple/60" />{s.label}: {s.count.toLocaleString()} ({s.percentage}%)</li>)}
+          </ul>
+        </div></Panel>
+        <Panel><PanelTitle>Strict Task Splits (Train / Val)</PanelTitle>
+          {bars(DATASET_METADATA.taskSplits.map(t => [
+            t.taskId === 'biscope_ai_only' ? 'BiScope AI' : t.taskId.toUpperCase(),
+            Math.round((t.train / t.cohortTotal) * 100),
+            `${t.train.toLocaleString()} / ${t.validation.toLocaleString()}`,
+          ]))}
+          <p className="mt-2 text-xs text-slate-500">All 4 task splits have Test = 0 (strict connected-component validation only).</p>
+        </Panel>
+        <Panel><PanelTitle>Text Type Breakdown</PanelTitle>
+          {bars(DATASET_METADATA.textTypeCounts.map(t => [
+            t.label,
+            t.percentage,
+            `${t.count.toLocaleString()} (${t.percentage}%)`,
+          ]))}
+          <p className="mt-2 text-xs text-slate-500">Spans Human &amp; AI labels; not mutually exclusive classes.</p>
+        </Panel>
       </div>
-      <Panel className="mt-4 overflow-x-auto"><PanelTitle>Dataset Preview</PanelTitle>
-        <table className="w-full min-w-[560px] text-left text-sm"><thead><tr className="bg-lilac/50"><th className="p-2.5">#</th><th>Text (Truncated)</th><th>Label</th><th>Source</th></tr></thead>
-          <tbody>{rows.map(r => <tr key={r[0]} className="border-t border-lilac/60"><td className="p-2.5">{r[0]}</td><td>{r[1]}</td><td className={`font-semibold ${r[4]}`}>● {r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table></Panel>
+      <Panel className="mt-4 overflow-x-auto"><PanelTitle>Dataset Preview (Actual {DATASET_METADATA.fileName} Records)</PanelTitle>
+        <table className="w-full min-w-[640px] text-left text-sm"><thead><tr className="bg-lilac/50"><th className="p-2.5">#</th><th>Text (Truncated)</th><th>Authorship · Type</th><th>Source (Task)</th></tr></thead>
+          <tbody>{DATASET_METADATA.previewRecords.map(r => <tr key={r.sampleId} className="border-t border-lilac/60"><td className="p-2.5">{r.index}</td><td title={r.sampleId}>{r.textPreview}</td><td className={`font-semibold ${r.authorshipLabel === 'AI' ? 'text-violet' : 'text-emerald-600'}`}>● {r.authorshipLabel} · {r.textType}</td><td>{r.sourceDataset} ({r.sourceTask})</td></tr>)}</tbody></table></Panel>
     </Section>
   )
 }

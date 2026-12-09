@@ -1,21 +1,13 @@
 import { useState } from 'react'
-import { ArrowUp, Check, Copy, ExternalLink, Github, Layers, Sparkles, Terminal } from 'lucide-react'
+import { ArrowUp, Check, Copy } from 'lucide-react'
 import { Logo } from './Navbar'
-
-const BIBTEX = `@article{mvgr2026multiview,
-  title={Multi-View Graph Representation Learning for Interpretable AI Text Analysis},
-  author={MVGR-AI Research Initiative},
-  journal={Advances in Neural Graph Intelligence},
-  year={2026},
-  volume={14},
-  pages={102--118}
-}`
+import { BIBTEX_REFERENCE } from '../data/research'
 
 export default function Footer() {
   const [copied, setCopied] = useState(false)
 
   const copyBibtex = () => {
-    navigator.clipboard.writeText(BIBTEX)
+    navigator.clipboard.writeText(BIBTEX_REFERENCE)
     setCopied(true)
     setTimeout(() => setCopied(false), 2200)
   }
@@ -42,15 +34,15 @@ export default function Footer() {
           </div>
 
           <p className="max-w-md text-sm text-slate-600 leading-relaxed dark:text-purple-200/80">
-            An open, evidence-first AI research platform pioneering the transition from unexplainable probability heuristics to transparent, multi-view sentence graph intelligence.
+            An evidence-first research platform combining deterministic linguistic features with lexical co-occurrence and syntactic dependency graph neural networks.
           </p>
 
           <div className="flex items-center gap-3 text-xs font-semibold text-slate-500 dark:text-purple-300/70">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 dark:bg-emerald-950/70 dark:text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-              Engine Online (v2.4)
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lilac/70 text-deep px-3 py-1 dark:bg-purple-950/70 dark:text-purple-300">
+              <span className="h-2 w-2 rounded-full bg-violet" />
+              Strict Validation Protocol
             </span>
-            <span>Client-Side Neural Heuristics</span>
+            <span>Deterministic + GNN v1 / v2 Fusion</span>
           </div>
         </div>
 
@@ -68,7 +60,7 @@ export default function Footer() {
             <li>
               <a href="#how-it-works" className="hover:text-deep transition-colors flex items-center gap-1.5 dark:hover:text-white">
                 <span className="h-1.5 w-1.5 rounded-full bg-violet" />
-                Interactive Walkthrough
+                Model Architecture
               </a>
             </li>
             <li>
@@ -78,17 +70,17 @@ export default function Footer() {
             </li>
             <li>
               <a href="#research" className="hover:text-deep transition-colors dark:hover:text-white">
-                Three-View Framework
+                Two-Branch Framework
               </a>
             </li>
             <li>
               <a href="#dataset" className="hover:text-deep transition-colors dark:hover:text-white">
-                Corpus Benchmark
+                Dataset Explorer
               </a>
             </li>
             <li>
               <a href="#performance" className="hover:text-deep transition-colors dark:hover:text-white">
-                Empirical Evaluation
+                Outer Validation Results
               </a>
             </li>
             <li>
@@ -114,10 +106,10 @@ export default function Footer() {
             </button>
           </div>
           <pre className="overflow-x-auto rounded-xl bg-slate-900 p-3 text-[11px] font-mono leading-relaxed text-purple-200 selection:bg-purple-700 dark:bg-[#07050E] dark:border dark:border-purple-900/40">
-            {BIBTEX}
+            {BIBTEX_REFERENCE}
           </pre>
           <p className="mt-2 text-[11px] text-slate-400 dark:text-purple-400/60">
-            Peer-reviewed open methodology for transparent AI text classification.
+            Draft citation placeholder for the MVGR-AI outer-validation study.
           </p>
         </div>
       </div>
@@ -125,7 +117,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-purple-400/70">
         <div>
-          © 2026 MVGR-AI Initiative. Designed with precision for research & transparency.
+          © 2026 MVGR-AI Research Initiative. Built for empirical transparency.
         </div>
 
         <div className="flex items-center gap-4">

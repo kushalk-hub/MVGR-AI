@@ -10,7 +10,7 @@ from __future__ import annotations
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.services.tasks import FUSION, TASK_ORDER
+from backend.services.tasks import FUSION, TASK_ORDER, TASKS
 
 client = TestClient(app)
 
@@ -172,6 +172,104 @@ def test_predict_real_inference_success_contract(monkeypatch):
     assert body["architecture"] == "deterministic+gnn_v2"
     assert body["missing_artifacts"] == []
     assert body["timing_ms"] is not None
+
+
+def test_task2_short_text_insufficient_evidence_is_configurable_and_has_no_label(monkeypatch):
+    class _StubPipeline:
+        def predict(self, task: str, text: str) -> dict:
+            raise AssertionError("short text should be abstained before model scoring")
+
+    monkeypatch.setattr("backend.services.prediction._get_pipeline", lambda: _StubPipeline())
+    monkeypatch.setattr("backend.services.prediction._graph_evidence", lambda task, text: [])
+    monkeypatch.setenv("MVGR_ENABLE_INFERENCE", "1")
+    monkeypatch.setenv("MVGR_TASK2_INSUFFICIENT_EVIDENCE_ENABLED", "1")
+    monkeypatch.setenv("MVGR_TASK2_MINIMUM_SUPPORTED_WORDS", "16")
+
+    response = client.post(
+        "/api/predict",
+        json={
+            "text": (
+                "one two three four five six seven eight nine ten eleven twelve "
+                "thirteen fourteen fifteen"
+            ),
+            "task": "task2",
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "insufficient_evidence"
+    assert body["reason"] == "text_too_short"
+    assert body["word_count"] == 15
+    assert body["minimum_supported_words"] == 16
+    assert body["label"] is None
+    assert body["predicted_class"] is None
+    assert body["probabilities"] is None
+    assert body["probability"] is None
+    assert body["family_probabilities"] is None
+
+
+def test_task2_insufficient_evidence_boundary_and_other_tasks_are_unchanged(monkeypatch):
+    class _StubPipeline:
+        def predict(self, task: str, text: str) -> dict:
+            spec = FUSION[task]
+            return {
+                "label": 1,
+                "probability": 0.81,
+                "candidate": spec.candidate,
+                "families": {family: 0.5 for family in spec.families},
+                "class_names": list(TASKS[task].class_names),
+            }
+
+    monkeypatch.setattr("backend.services.prediction._get_pipeline", lambda: _StubPipeline())
+    monkeypatch.setattr("backend.services.prediction._graph_evidence", lambda task, text: [])
+    monkeypatch.setenv("MVGR_ENABLE_INFERENCE", "1")
+    monkeypatch.setenv("MVGR_TASK2_INSUFFICIENT_EVIDENCE_ENABLED", "1")
+    monkeypatch.setenv("MVGR_TASK2_MINIMUM_SUPPORTED_WORDS", "16")
+    sixteen = (
+        "one two three four five six seven eight nine ten eleven twelve thirteen "
+        "fourteen fifteen sixteen"
+    )
+
+    accepted = client.post("/api/predict", json={"text": sixteen, "task": "task2"}).json()
+    other_tasks = {
+        task: client.post(
+            "/api/predict", json={"text": "one two three", "task": task}
+        ).json()
+        for task in ("task1", "task5", "biscope_ai_only")
+    }
+
+    assert accepted["status"] == "ok"
+    assert accepted["probability"] == 0.81
+    for task, response in other_tasks.items():
+        assert response["status"] == "ok", task
+        assert response["label"] == TASKS[task].class_names[1], task
+
+
+def test_task2_short_text_policy_is_disabled_by_default(monkeypatch):
+    class _StubPipeline:
+        def predict(self, task: str, text: str) -> dict:
+            spec = FUSION[task]
+            return {
+                "label": 0,
+                "probability": 0.2,
+                "candidate": spec.candidate,
+                "families": {family: 0.2 for family in spec.families},
+                "class_names": list(TASKS[task].class_names),
+            }
+
+    monkeypatch.setattr("backend.services.prediction._get_pipeline", lambda: _StubPipeline())
+    monkeypatch.setattr("backend.services.prediction._graph_evidence", lambda task, text: [])
+    monkeypatch.setenv("MVGR_ENABLE_INFERENCE", "1")
+    monkeypatch.delenv("MVGR_TASK2_INSUFFICIENT_EVIDENCE_ENABLED", raising=False)
+
+    response = client.post(
+        "/api/predict", json={"text": "This is only five short words.", "task": "task2"}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+    assert response.json()["label"] == "human_original"
 
 
 def test_predict_mocked_success_contract(monkeypatch):

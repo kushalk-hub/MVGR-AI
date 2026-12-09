@@ -22,14 +22,14 @@ const POOL = [
 ]
 const LABELS = ['AI-generated', 'Human-written', 'Paraphrased']
 
-// Demo records only (not real analyses). 125 rows => 25 pages of 5, all within 30 days of the newest record.
+// Demo records only (not real analyses or persisted user history). 125 rows => 25 pages of 5, all within 30 days of the newest record.
 export function buildDemoRows(): Row[] {
-  const rows: Row[] = HEAD.map(([preview, text, available, graph, d], i) => ({ id: `AN-2026-${String(i + 1).padStart(3, '0')}`, preview, text, label: i === 0 ? 'AI-generated' : LABELS[i % 3], available, graph, ts: new Date(2026, 10, d[0], d[1], d[2]).getTime() }))
+  const rows: Row[] = HEAD.map(([preview, text, available, graph, d], i) => ({ id: `DEMO-2026-${String(i + 1).padStart(3, '0')}`, preview, text, label: i === 0 ? 'AI-generated' : LABELS[i % 3], available, graph, isDemo: true, ts: new Date(2026, 10, d[0], d[1], d[2]).getTime() }))
   let ts = rows[4].ts
   for (let i = 5; i < 125; i++) {
     ts -= (4 * 60 + (i % 4) * 17 + 20) * 60000
     const text = POOL[i % POOL.length]
-    rows.push({ id: `AN-2026-${String(i + 1).padStart(3, '0')}`, preview: text.slice(0, 36).trimEnd() + '…', text, label: LABELS[i % 3], available: (i * 7 + 3) % 5 !== 0, graph: (i * 3 + 1) % 6 !== 0, ts })
+    rows.push({ id: `DEMO-2026-${String(i + 1).padStart(3, '0')}`, preview: text.slice(0, 36).trimEnd() + '…', text, label: LABELS[i % 3], available: (i * 7 + 3) % 5 !== 0, graph: (i * 3 + 1) % 6 !== 0, isDemo: true, ts })
   }
   return rows
 }

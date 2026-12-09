@@ -30,7 +30,8 @@ from backend.inference.artifacts import DETERMINISTIC_DEPLOYMENT, sha256_file
 from backend.inference.features import (
     DEFAULT_CONFIG_NAME,
     FeatureExtractionError,
-    extract_document_features,
+    extract_document_with_tables,
+    feature_values,
 )
 from backend.services.tasks import TaskSpec, task_spec
 from detection.predictor import DeterministicDetector
@@ -139,14 +140,24 @@ class DeterministicAdapter:
     # prediction
     # ------------------------------------------------------------------ #
     def predict(self, text: str) -> DeterministicPrediction:
+        prediction, _ = self.predict_with_evidence(text)
+        return prediction
+
+    def predict_with_evidence(
+        self, text: str
+    ) -> tuple[DeterministicPrediction, dict[str, Any]]:
+        """Score the text and also return the raw feature bundle it was built from.
+
+        The bundle is the exact set of tables the deterministic branch consumed,
+        so callers can summarise fingerprint/watermark evidence without running
+        feature extraction a second time.
+        """
+
         if not isinstance(text, str) or not text.strip():
             raise DeterministicError("text is empty")
         try:
-            features = extract_document_features(
-                text,
-                config_name=self.config_name,
-                feature_names=self.feature_names,
-            )
+            bundle = extract_document_with_tables(text, self.config_name)
+            features = feature_values(bundle["tables"], self.feature_names)
         except FeatureExtractionError as exc:
             raise DeterministicError(f"feature extraction failed: {exc}") from exc
         except Exception as exc:  # noqa: BLE001 - surfaced as a clear adapter error
@@ -159,7 +170,7 @@ class DeterministicAdapter:
         if not np.isfinite(probability):
             raise DeterministicError("estimator returned a non-finite probability")
         probability = min(max(probability, 0.0), 1.0)
-        return DeterministicPrediction(
+        prediction = DeterministicPrediction(
             task=self.task,
             probability=probability,
             label=1 if probability >= 0.5 else 0,
@@ -168,6 +179,7 @@ class DeterministicAdapter:
             missing_feature_count=missing,
             model_name=self.detector.model_name,
         )
+        return prediction, bundle
 
     # ------------------------------------------------------------------ #
     # introspection

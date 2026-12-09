@@ -1,36 +1,67 @@
-import { useState } from 'react'
-import { BarChart3, Bell, BookOpen, ChevronDown, Clock, Database, FileText, Menu, Network, Search, Workflow, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { BarChart3, Bell, BookOpen, ChevronDown, Clock, Database, FileText, Layers, Menu, Network, Search, Workflow, X } from 'lucide-react'
 import Sidebar, { NAV, type View } from '../components/dashboard/Sidebar'
 import AnalyzeText from '../components/dashboard/AnalyzeText'
 import Overview from '../components/dashboard/Overview'
 import History from '../components/dashboard/History'
 import Report from '../components/dashboard/Report'
+import GraphExplorer from '../components/dashboard/GraphExplorer'
+import EvidenceExplorer from '../components/dashboard/EvidenceExplorer'
 import { Embedded } from '../components/Section'
 import ResearchOverview from '../components/ResearchOverview'
 import DatasetExplorer from '../components/DatasetExplorer'
 import ModelArchitecture from '../components/ModelArchitecture'
 import ModelPerformance from '../components/ModelPerformance'
-import AnalysisOutput from '../components/AnalysisOutput'
 import { buildDemoRows } from '../components/dashboard/data'
-import type { Row } from '../components/dashboard/heuristics'
+import { rowFromAnalysis, type Row } from '../components/dashboard/heuristics'
+import { listAnalyses } from '../lib/api'
 
 const TITLES: Partial<Record<View, [string, string, string, typeof FileText]>> = {
-  analyze: ['Analyze', 'Text', 'Analyze a paragraph of text and detect whether it is AI-generated, human-written, or paraphrased.', FileText],
-  overview: ['Dashboard', 'Overview', 'A summary of recent analyses and platform activity.', FileText],
-  dataset: ['Dataset', 'Explorer', 'A diverse and balanced dataset for studying AI-generated, human-written and paraphrased text.', Database],
-  model: ['Model', 'Performance', 'Comprehensive evaluation results on the multi-view graph learning model.', BarChart3],
-  arch: ['Model', 'Architecture', 'How semantic, structural and lexical views are built from text and learned as unified representations.', Workflow],
-  graph: ['Graph', 'Explorer', 'From text to explainable evidence: classification, graph insights, fingerprint similarity and watermark detection.', Network],
-  docs: ['Research', 'Overview', 'Understanding text beyond words with multi-view graph representation learning.', BookOpen],
-  history: ['Analysis', 'History', 'Review and revisit previous text analysis reports.', Clock],
+  analyze: ['Analyze', 'Text', 'Analyze a paragraph using the selected task’s supported classes via the backend API.', FileText],
+  overview: ['Dashboard', 'Overview', 'Persisted analyses and demonstration activity summary.', FileText],
+  dataset: ['Dataset', 'Explorer', 'Verified 10,000-record PADBen & BiScope corpus with strict group-disjoint task splits.', Database],
+  model: ['Model', 'Performance', 'Task-specific outer-validation metrics comparing Deterministic, GNN v1/v2, and Fusion models.', BarChart3],
+  arch: ['Model', 'Architecture', 'Deterministic branch (Stylometry, Writeprints, GLTR, Watermark) + two-view graph branch (Lexical & Syntactic).', Workflow],
+  graph: ['Graph', 'Explorer', 'Per-analysis lexical and syntactic graphs returned by the backend, with real statistics and node inspection.', Network],
+  evidence: ['Evidence', 'Explorer', 'Extracted fingerprint features, model predictions, graph-derived evidence and watermark indicators for a selected analysis.', Layers],
+  docs: ['Research', 'Overview', 'Two-branch multi-view graph and deterministic feature study under connected-component validation.', BookOpen],
+  history: ['Analysis', 'History', 'Persisted analyses stored by the backend, plus clearly labelled demonstration records.', Clock],
 }
 
 export default function DashboardPage() {
   const [view, setView] = useState<View>('analyze'), [rows, setRows] = useState<Row[]>(buildDemoRows), [q, setQ] = useState(''), [open, setOpen] = useState(false), [rid, setRid] = useState('')
+  const [persist, setPersist] = useState<{ state: 'loading' | 'ready' | 'error'; error: string; count: number }>({ state: 'loading', error: '', count: 0 })
+
+  useEffect(() => {
+    let active = true
+    listAnalyses(50, 0)
+      .then((response) => {
+        if (!active) return
+        const stored = response.items.map(rowFromAnalysis)
+        setRows((current) => {
+          const byId = new Map<string, Row>()
+          stored.forEach((row) => byId.set(row.id, row))
+          current.forEach((row) => { if (!byId.has(row.id)) byId.set(row.id, row) })
+          return [...byId.values()].sort((a, b) => b.ts - a.ts)
+        })
+        setPersist({ state: 'ready', error: '', count: response.total })
+      })
+      .catch((error) => {
+        if (!active) return
+        setPersist({ state: 'error', error: error instanceof Error ? error.message : String(error), count: 0 })
+      })
+    return () => { active = false }
+  }, [])
+
   const filtered = rows.filter(r => (r.id + r.text).toLowerCase().includes(q.toLowerCase()))
-  const go = (v: View) => { if (v === 'evidence') { setRid(rid || rows[0]?.id || ''); v = 'report' } setView(v); setOpen(false); scrollTo(0, 0) }
+  const go = (v: View) => {
+    if (v === 'report') setRid(rid || rows[0]?.id || '')
+    if (v === 'evidence') setRid(rid || rows.find(r => r.res?.model)?.id || rows[0]?.id || '')
+    setView(v); setOpen(false); scrollTo(0, 0)
+  }
   const openReport = (r: Row) => { setRid(r.id); setView('report'); scrollTo(0, 0) }
-  const add = (r: Row) => setRows(rs => [{ ...r, ts: Math.max(r.ts, (rs[0]?.ts ?? 0) + 60000) }, ...rs])
+  const add = (r: Row) => setRows(rs => [r, ...rs.filter(row => row.id !== r.id)])
+
   const t = TITLES[view] ?? [NAV.find(n => n[0] === view)?.[1] ?? view[0].toUpperCase() + view.slice(1), '', '', FileText] as [string, string, string, typeof FileText]
   const Icon = t[3], report = rows.find(r => r.id === rid) ?? rows[0]
   const panel = 'rounded-[28px] border border-white/80 bg-white/75 p-8 backdrop-blur-xl'
@@ -50,15 +81,19 @@ export default function DashboardPage() {
         {view !== 'report' && <div className="mt-5 flex items-center gap-4">
           <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-3xl border border-white/80 bg-white/80 text-deep shadow-md"><Icon size={38} strokeWidth={1.6} /></span>
           <div><h1 className="text-3xl font-extrabold tracking-tight sm:text-[40px]">{t[0]} <span className="text-deep">{t[1]}</span></h1>{t[2] && <p className="text-[17px]">{t[2]}</p>}</div></div>}
+        {persist.state === 'loading' && <div className="mt-4 rounded-2xl border border-lilac bg-white/70 px-4 py-2 text-sm text-slate-600">Loading persisted analyses from the backend…</div>}
+        {persist.state === 'error' && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900">Saved analyses could not be loaded: {persist.error}. The JSON API may be offline; demonstration rows remain visible and new analyses are still saved when the API is reachable.</div>}
         <div className="mt-5">
           {view === 'analyze' && <AnalyzeText count={rows.length} onAdd={add} />}
-          {view === 'overview' && <Overview rows={filtered} goHistory={() => go('history')} openReport={openReport} />}
-          {view === 'history' && <History rows={filtered} onView={openReport} />}
+          {view === 'overview' && <Overview rows={filtered} goHistory={() => go('history')} openReport={openReport} persistedCount={persist.count} />}
+          {view === 'history' && <History rows={filtered} onView={openReport} persistedCount={persist.count} />}
           {view === 'report' && report && <Report key={report.id} row={report} />}
+          {view === 'graph' && <GraphExplorer rows={rows} selectedId={rid} onSelect={setRid} />}
+          {view === 'evidence' && <EvidenceExplorer rows={rows} selectedId={rid} onSelect={setRid} />}
           <Embedded.Provider value={true}>
-            {view === 'dataset' && <DatasetExplorer />}{view === 'model' && <ModelPerformance />}{view === 'arch' && <ModelArchitecture />}{view === 'graph' && <AnalysisOutput />}{view === 'docs' && <ResearchOverview />}
+            {view === 'dataset' && <DatasetExplorer />}{view === 'model' && <ModelPerformance />}{view === 'arch' && <ModelArchitecture />}{view === 'docs' && <ResearchOverview />}
           </Embedded.Provider>
-          {!['analyze', 'overview', 'history', 'report', 'dataset', 'model', 'arch', 'graph', 'docs'].includes(view) && <div className={panel}><h3 className="text-xl font-bold">Coming soon</h3><p className="mt-2 text-slate-500">This section isn't part of the demo yet. Try Analyze Text, Analysis History or Evidence Explorer.</p></div>}
+          {!['analyze', 'overview', 'history', 'report', 'dataset', 'model', 'arch', 'graph', 'evidence', 'docs'].includes(view) && <div className={panel}><h3 className="text-xl font-bold">Coming soon</h3><p className="mt-2 text-slate-500">This section isn't part of the demo yet. Try Analyze Text, Analysis History or Evidence Explorer.</p></div>}
         </div>
       </main>
     </div>
