@@ -1,9 +1,9 @@
-import { BarChart3, BookOpen, Clock, Database, FileText, Home, Layers, Network, Settings, Workflow } from 'lucide-react'
+import { BarChart3, BookOpen, Clock, Database, FileText, Home, Layers, Network, Workflow } from 'lucide-react'
 import { Logo } from '../Navbar'
 
-export type View = 'overview' | 'analyze' | 'history' | 'evidence' | 'report' | 'graph' | 'dataset' | 'model' | 'arch' | 'settings' | 'docs'
+export type View = 'overview' | 'analyze' | 'history' | 'evidence' | 'report' | 'graph' | 'dataset' | 'model' | 'arch' | 'docs'
 export const NAV: [View, string, typeof Home][] = [['overview', 'Overview', Home], ['analyze', 'Analyze Text', FileText], ['history', 'Analysis History', Clock], ['evidence', 'Evidence Explorer', Layers], ['graph', 'Graph Explorer', Network], ['dataset', 'Dataset Explorer', Database], ['model', 'Model Performance', BarChart3], ['arch', 'Architecture', Workflow]]
-const BOTTOM: [View, string, typeof Home][] = [['settings', 'Settings', Settings], ['docs', 'Documentation', BookOpen]]
+const BOTTOM: [View, string, typeof Home][] = [['docs', 'Documentation', BookOpen]]
 
 export default function Sidebar({ view, setView }: { view: View; setView: (v: View) => void }) {
   const on = (id: View) => view === id

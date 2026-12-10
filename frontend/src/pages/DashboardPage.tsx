@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BarChart3, Bell, BookOpen, ChevronDown, Clock, Database, FileText, Layers, Menu, Network, Search, Workflow, X } from 'lucide-react'
 import Sidebar, { NAV, type View } from '../components/dashboard/Sidebar'
 import AnalyzeText from '../components/dashboard/AnalyzeText'
@@ -13,8 +13,56 @@ import DatasetExplorer from '../components/DatasetExplorer'
 import ModelArchitecture from '../components/ModelArchitecture'
 import ModelPerformance from '../components/ModelPerformance'
 import { buildDemoRows } from '../components/dashboard/data'
-import { rowFromAnalysis, type Row } from '../components/dashboard/heuristics'
-import { listAnalyses } from '../lib/api'
+import type { Result, Row } from '../components/dashboard/heuristics'
+import { listAnalyses, type AnalysisDetail } from '../lib/api'
+
+function detailToRow(detail: AnalysisDetail): Row {
+  const out = detail.prediction
+  const probabilities = out.probabilities ?? {}
+  const positive = probabilities[out.positive_class]
+  const label = out.label ?? (out.status === 'insufficient_evidence' ? 'Insufficient Evidence' : out.status === 'ok' ? 'Unknown' : 'Model unavailable')
+  const model = {
+    task: out.task,
+    status: out.status,
+    label: out.label,
+    probabilities: out.probabilities,
+    positiveClass: out.positive_class,
+    threshold: out.fusion?.threshold ?? null,
+    reason: out.reason,
+    missing: out.missing_artifacts,
+    timingMs: out.timing_ms,
+    candidate: out.fusion?.candidate ?? null,
+    probability: out.probability ?? null,
+    familyProbabilities: out.family_probabilities ?? null,
+    architecture: out.architecture ?? out.fusion?.candidate ?? null,
+    classes: out.classes,
+    graphs: out.graphs,
+    graphReason: out.graph_reason,
+    evidence: out.evidence,
+    evidenceReason: out.evidence_reason,
+    wordCount: out.word_count,
+    minimumSupportedWords: out.minimum_supported_words,
+  } as NonNullable<Result['model']>
+  const res: Result = {
+    label,
+    score: positive == null ? 0 : Math.round(positive * 100),
+    views: Object.entries(probabilities).map(([name, value]) => [name.replace(/_/g, ' '), Math.round(value * 100)] as [string, number]),
+    hits: 0, burst: 0, hum: 0, links: 0, sentences: [], lens: [], edges: [],
+    model,
+  }
+  const parsed = Date.parse(detail.created_at)
+  return {
+    id: detail.id,
+    preview: detail.preview,
+    text: detail.text,
+    label: res.label,
+    available: out.status === 'ok',
+    graph: detail.graphs.length > 0,
+    isDemo: false,
+    res,
+    ts: Number.isFinite(parsed) ? parsed : Date.now(),
+  }
+}
 
 const TITLES: Partial<Record<View, [string, string, string, typeof FileText]>> = {
   analyze: ['Analyze', 'Text', 'Analyze a paragraph using the selected task’s supported classes via the backend API.', FileText],
@@ -31,16 +79,17 @@ const TITLES: Partial<Record<View, [string, string, string, typeof FileText]>> =
 export default function DashboardPage() {
   const [view, setView] = useState<View>('analyze'), [rows, setRows] = useState<Row[]>(buildDemoRows), [q, setQ] = useState(''), [open, setOpen] = useState(false), [rid, setRid] = useState('')
   const [persist, setPersist] = useState<{ state: 'loading' | 'ready' | 'error'; error: string; count: number }>({ state: 'loading', error: '', count: 0 })
+  const mainRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     let active = true
     listAnalyses(50, 0)
       .then((response) => {
         if (!active) return
-        const stored = response.items.map(rowFromAnalysis)
+        const stored: Row[] = response.items.map(detailToRow)
         setRows((current) => {
           const byId = new Map<string, Row>()
-          stored.forEach((row) => byId.set(row.id, row))
+          stored.forEach((row: Row) => byId.set(row.id, row))
           current.forEach((row) => { if (!byId.has(row.id)) byId.set(row.id, row) })
           return [...byId.values()].sort((a, b) => b.ts - a.ts)
         })
@@ -54,24 +103,25 @@ export default function DashboardPage() {
   }, [])
 
   const filtered = rows.filter(r => (r.id + r.text).toLowerCase().includes(q.toLowerCase()))
+  const scrollMainTop = () => { mainRef.current?.scrollTo(0, 0); scrollTo(0, 0) }
   const go = (v: View) => {
     if (v === 'report') setRid(rid || rows[0]?.id || '')
     if (v === 'evidence') setRid(rid || rows.find(r => r.res?.model)?.id || rows[0]?.id || '')
-    setView(v); setOpen(false); scrollTo(0, 0)
+    setView(v); setOpen(false); scrollMainTop()
   }
-  const openReport = (r: Row) => { setRid(r.id); setView('report'); scrollTo(0, 0) }
+  const openReport = (r: Row) => { setRid(r.id); setView('report'); scrollMainTop() }
   const add = (r: Row) => setRows(rs => [r, ...rs.filter(row => row.id !== r.id)])
 
   const t = TITLES[view] ?? [NAV.find(n => n[0] === view)?.[1] ?? view[0].toUpperCase() + view.slice(1), '', '', FileText] as [string, string, string, typeof FileText]
   const Icon = t[3], report = rows.find(r => r.id === rid) ?? rows[0]
   const panel = 'rounded-[28px] border border-white/80 bg-white/75 p-8 backdrop-blur-xl'
   return (
-    <div className="dash-bg min-h-screen text-ink lg:grid lg:grid-cols-[300px_1fr]">
-      <aside className={`${open ? 'fixed inset-0 z-40 block overflow-auto bg-lavender p-5' : 'hidden'} lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-auto lg:bg-white/40 lg:p-5`}>
+    <div className="dash-bg min-h-screen text-ink lg:h-screen lg:overflow-hidden">
+      <aside className={`${open ? 'fixed inset-0 z-40 block overflow-y-auto bg-lavender p-5' : 'hidden'} lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:h-screen lg:w-[300px] lg:overflow-y-auto lg:bg-white/40 lg:p-5`}>
         <button className="mb-3 rounded-full bg-white/70 p-2 lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button>
         <Sidebar view={view} setView={go} />
       </aside>
-      <main className="min-w-0 px-4 pb-10 pt-4 sm:px-6">
+      <main ref={mainRef} className="min-w-0 px-4 pb-10 pt-4 sm:px-6 lg:ml-[300px] lg:h-screen lg:overflow-y-auto lg:overflow-x-hidden">
         <div className="flex items-center gap-3">
           <button className="rounded-full bg-white/70 p-2.5 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
           <label className="flex max-w-[780px] flex-1 items-center gap-3 rounded-full border border-white/80 bg-white/80 px-5 py-3 shadow-sm"><Search size={22} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search analyses, reports, or nodes..." className="min-w-0 flex-1 bg-transparent text-[16px] outline-none" /></label>
@@ -80,7 +130,7 @@ export default function DashboardPage() {
         </div>
         {view !== 'report' && <div className="mt-5 flex items-center gap-4">
           <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-3xl border border-white/80 bg-white/80 text-deep shadow-md"><Icon size={38} strokeWidth={1.6} /></span>
-          <div><h1 className="text-3xl font-extrabold tracking-tight sm:text-[40px]">{t[0]} <span className="text-deep">{t[1]}</span></h1>{t[2] && <p className="text-[17px]">{t[2]}</p>}</div></div>}
+          <div><h1 className={view === 'model' ? 'mp-page-heading' : 'text-3xl font-extrabold tracking-tight sm:text-[40px]'}>{t[0]} <span className="text-deep">{t[1]}</span></h1>{t[2] && <p className={view === 'model' ? 'mp-page-subtitle mt-1' : 'text-[17px]'}>{t[2]}</p>}</div></div>}
         {persist.state === 'loading' && <div className="mt-4 rounded-2xl border border-lilac bg-white/70 px-4 py-2 text-sm text-slate-600">Loading persisted analyses from the backend…</div>}
         {persist.state === 'error' && <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900">Saved analyses could not be loaded: {persist.error}. The JSON API may be offline; demonstration rows remain visible and new analyses are still saved when the API is reachable.</div>}
         <div className="mt-5">
